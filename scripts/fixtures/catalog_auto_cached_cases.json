@@ -1,0 +1,485 @@
+{
+  "provenance": "Selected cached Open Library search.json work and nested edition documents from the previous live auto report cases.",
+  "records": {
+    "seed_cs_05_introduction_to_algorithms": {
+      "seed": {
+        "title": "Introduction to Algorithms",
+        "author": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein",
+        "category": "Computer Science"
+      },
+      "workCandidates": [
+        {
+          "author_name": [
+            "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Cliﬀord Stein. Introduction to Algorithms. MIT Press, 4th edition, 2022."
+          ],
+          "first_publish_year": 2022,
+          "key": "/works/OL44032030W",
+          "title": "Introduction to Algorithms",
+          "editions": {
+            "numFound": 1,
+            "start": 0,
+            "numFoundExact": true,
+            "docs": [
+              {
+                "key": "/books/OL60102327M",
+                "title": "Introduction to Algorithms",
+                "publisher": [
+                  "MIT Press"
+                ],
+                "publish_date": [
+                  "2022"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "seed_cs_10_code_complete": {
+      "seed": {
+        "title": "Code Complete",
+        "author": "Steve McConnell",
+        "category": "Computer Science"
+      },
+      "workCandidates": [
+        {
+          "author_name": [
+            "Steve McConnell"
+          ],
+          "cover_i": 461500,
+          "first_publish_year": 1993,
+          "key": "/works/OL2722063W",
+          "title": "Code Complete",
+          "editions": {
+            "numFound": 10,
+            "start": 0,
+            "numFoundExact": true,
+            "docs": [
+              {
+                "key": "/books/OL19927458M",
+                "title": "Code Complete",
+                "cover_i": 8085500,
+                "language": [
+                  "eng"
+                ],
+                "publisher": [
+                  "Microsoft Press"
+                ],
+                "publish_date": [
+                  "1993"
+                ],
+                "isbn": [
+                  "1556154844",
+                  "9781556154843"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "author_name": [
+            "Steve Mcconnell"
+          ],
+          "cover_i": 13270592,
+          "first_publish_year": 2011,
+          "key": "/works/OL28605828W",
+          "title": "Code Complete",
+          "editions": {
+            "numFound": 1,
+            "start": 0,
+            "numFoundExact": true,
+            "docs": [
+              {
+                "key": "/books/OL39222317M",
+                "title": "Code Complete",
+                "cover_i": 13270592,
+                "publisher": [
+                  "Dp",
+                  "WILEY INDIA"
+                ],
+                "publish_date": [
+                  "Oct 26, 2011"
+                ],
+                "isbn": [
+                  "9789350041246",
+                  "9350041243"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "seed_lit_01_pride_and_prejudice": {
+      "seed": {
+        "title": "Pride and Prejudice",
+        "author": "Jane Austen",
+        "category": "English and Literature"
+      },
+      "workCandidates": [
+        {
+          "author_name": [
+            "Jane Austen"
+          ],
+          "cover_i": 14348537,
+          "first_publish_year": 1813,
+          "key": "/works/OL66554W",
+          "title": "Pride and Prejudice",
+          "editions": {
+            "numFound": 3585,
+            "start": 0,
+            "numFoundExact": true,
+            "docs": [
+              {
+                "key": "/books/OL50444320M",
+                "title": "Pride and Prejudice",
+                "cover_i": 15095637,
+                "language": [
+                  "eng"
+                ],
+                "publisher": [
+                  "T. Nelson & Sons"
+                ],
+                "publish_date": [
+                  "xxxx"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "author_name": [
+            "Jane Austen"
+          ],
+          "cover_i": 12648559,
+          "first_publish_year": 2002,
+          "key": "/works/OL66524W",
+          "title": "Pride and Prejudice",
+          "editions": {
+            "numFound": 2,
+            "start": 0,
+            "numFoundExact": true,
+            "docs": [
+              {
+                "key": "/books/OL37173497M",
+                "title": "Pride and Prejudice",
+                "cover_i": 12648559,
+                "language": [
+                  "eng"
+                ],
+                "publisher": [
+                  "Longman"
+                ],
+                "publish_date": [
+                  "2007"
+                ],
+                "isbn": [
+                  "9780321105073",
+                  "0321105079"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "author_name": [
+            "Evelyn Atwood",
+            "Jane Austen"
+          ],
+          "cover_i": 381637,
+          "first_publish_year": 1980,
+          "key": "/works/OL14948838W",
+          "title": "Pride and Prejudice",
+          "editions": {
+            "numFound": 4,
+            "start": 0,
+            "numFoundExact": true,
+            "docs": [
+              {
+                "key": "/books/OL30545532M",
+                "title": "Pride and Prejudice",
+                "cover_i": 10470523,
+                "language": [
+                  "eng"
+                ],
+                "publisher": [
+                  "Longman Group"
+                ],
+                "publish_date": [
+                  "1980"
+                ],
+                "isbn": [
+                  "0582529131",
+                  "9780582529137"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "seed_lit_02_jane_eyre": {
+      "seed": {
+        "title": "Jane Eyre",
+        "author": "Charlotte Brontë",
+        "category": "English and Literature"
+      },
+      "workCandidates": [
+        {
+          "author_name": [
+            "Charlotte Brontë"
+          ],
+          "cover_i": 8235363,
+          "first_publish_year": 1847,
+          "key": "/works/OL1095427W",
+          "title": "Jane Eyre",
+          "editions": {
+            "numFound": 1146,
+            "start": 0,
+            "numFoundExact": true,
+            "docs": [
+              {
+                "key": "/books/OL37937784M",
+                "title": "Jane Eyre",
+                "cover_i": 12752089,
+                "language": [
+                  "eng"
+                ],
+                "publisher": [
+                  "Ryerson Pressbooks",
+                  "Pressbooks"
+                ],
+                "publish_date": [
+                  "2022-02-15"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "author_name": [
+            "Charlotte Brontë"
+          ],
+          "cover_i": 14713571,
+          "first_publish_year": 1963,
+          "key": "/works/OL36754933W",
+          "title": "Jane Eyre",
+          "editions": {
+            "numFound": 85,
+            "start": 0,
+            "numFoundExact": true,
+            "docs": [
+              {
+                "key": "/books/OL50850629M",
+                "title": "Jane Eyre",
+                "cover_i": 14713571,
+                "language": [
+                  "eng"
+                ],
+                "publisher": [
+                  "Creative Media Partners, LLC"
+                ],
+                "publish_date": [
+                  "2023"
+                ],
+                "isbn": [
+                  "9781020722233",
+                  "1020722231"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "seed_lit_06_the_great_gatsby": {
+      "seed": {
+        "title": "The Great Gatsby",
+        "author": "F. Scott Fitzgerald",
+        "category": "English and Literature"
+      },
+      "workCandidates": [
+        {
+          "author_name": [
+            "F. Scott Fitzgerald"
+          ],
+          "cover_i": 10590366,
+          "first_publish_year": 1920,
+          "key": "/works/OL468431W",
+          "title": "The Great Gatsby",
+          "editions": {
+            "numFound": 311,
+            "start": 0,
+            "numFoundExact": true,
+            "docs": [
+              {
+                "key": "/books/OL47769457M",
+                "title": "The Great Gatsby",
+                "cover_i": 14635758,
+                "language": [
+                  "eng"
+                ],
+                "publisher": [
+                  "Standard Ebooks"
+                ],
+                "publish_date": [
+                  "1925"
+                ],
+                "isbn": [
+                  "9780143427094",
+                  "0143427091"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "author_name": [
+            "F. Scott Fitzgerald"
+          ],
+          "cover_i": 13869870,
+          "first_publish_year": 2004,
+          "key": "/works/OL34613639W",
+          "title": "The Great Gatsby",
+          "editions": {
+            "numFound": 4,
+            "start": 0,
+            "numFoundExact": true,
+            "docs": [
+              {
+                "key": "/books/OL47323377M",
+                "title": "The Great Gatsby",
+                "cover_i": 13869870,
+                "publisher": [
+                  "Perfection Learning"
+                ],
+                "publish_date": [
+                  "Oct 01, 2004"
+                ],
+                "isbn": [
+                  "9780756948955",
+                  "0756948959"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "seed_lit_15_frankenstein": {
+      "seed": {
+        "title": "Frankenstein",
+        "author": "Mary Shelley",
+        "category": "English and Literature"
+      },
+      "workCandidates": [
+        {
+          "author_name": [
+            "Mary Shelley"
+          ],
+          "cover_i": 13667351,
+          "first_publish_year": 1963,
+          "key": "/works/OL34872997W",
+          "title": "Frankenstein",
+          "editions": {
+            "numFound": 36,
+            "start": 0,
+            "numFoundExact": true,
+            "docs": [
+              {
+                "key": "/books/OL9162898M",
+                "title": "Frankenstein",
+                "cover_i": 13667351,
+                "language": [
+                  "por"
+                ],
+                "publisher": [
+                  "Cia das Letras",
+                  "Seguinte"
+                ],
+                "publish_date": [
+                  "2000"
+                ],
+                "isbn": [
+                  "9788571643987",
+                  "8571643989"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "author_name": [
+            "Mary Shelley"
+          ],
+          "cover_i": 13450222,
+          "first_publish_year": 2007,
+          "key": "/works/OL34412196W",
+          "title": "Frankenstein",
+          "editions": {
+            "numFound": 29,
+            "start": 0,
+            "numFoundExact": true,
+            "docs": [
+              {
+                "key": "/books/OL46815460M",
+                "title": "Frankenstein",
+                "cover_i": 13670032,
+                "language": [
+                  "eng"
+                ],
+                "publisher": [
+                  "Independently Published",
+                  "Independently published"
+                ],
+                "publish_date": [
+                  "2019"
+                ],
+                "isbn": [
+                  "9781709644221",
+                  "1709644222"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "author_name": [
+            "Jason Cobley",
+            "Mary Shelley"
+          ],
+          "cover_i": 9319226,
+          "first_publish_year": 2008,
+          "key": "/works/OL17504079W",
+          "title": "Frankenstein",
+          "editions": {
+            "numFound": 3,
+            "start": 0,
+            "numFoundExact": true,
+            "docs": [
+              {
+                "key": "/books/OL25964257M",
+                "title": "Frankenstein",
+                "cover_i": 7471872,
+                "language": [
+                  "eng"
+                ],
+                "publisher": [
+                  "Classical Comics Ltd.",
+                  "Classical Comics"
+                ],
+                "publish_date": [
+                  "2008"
+                ],
+                "isbn": [
+                  "9781906332501",
+                  "1906332509"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

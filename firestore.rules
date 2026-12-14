@@ -1,0 +1,1012 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function activeAdmin() {
+      let p = get(userPath(request.auth.uid)).data;
+      return signedIn() && p.role == 'admin' && p.isActive == true;
+    }
+
+    function validStudentProfile(uid) {
+      let d = request.resource.data;
+      return d.keys().hasAll(['uid','name','email','registrationNumber','department','role','isActive','createdAt'])
+        && d.keys().hasOnly(['uid','name','email','registrationNumber','department','role','isActive','createdAt','statusUpdatedAt','statusUpdatedBy','statusReason'])
+        && d.uid == uid && d.uid == request.auth.uid
+        && d.name is string && d.name.size() >= 2 && d.name.size() <= 100
+        && d.email is string && d.email == request.auth.token.email
+        && d.registrationNumber is string && d.registrationNumber.size() >= 2 && d.registrationNumber.size() <= 40
+        && d.department is string && d.department.size() >= 2 && d.department.size() <= 100
+        && d.role == 'student' && d.isActive == true
+        && d.createdAt == request.time
+        && (!('statusUpdatedAt' in d) || d.statusUpdatedAt == null)
+        && (!('statusUpdatedBy' in d) || d.statusUpdatedBy == null)
+        && (!('statusReason' in d) || d.statusReason == null);
+    }
+
+    function activeStudent() {
+      let p = get(userPath(request.auth.uid)).data;
+      return signedIn() && p.uid == request.auth.uid
+        && p.email == request.auth.token.email
+        && p.name is string && p.name.size() >= 2 && p.name.size() <= 100
+        && p.registrationNumber is string && p.registrationNumber.size() >= 2 && p.registrationNumber.size() <= 40
+        && p.department is string && p.department.size() >= 2 && p.department.size() <= 100
+        && p.role == 'student' && p.isActive == true && p.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow create: if signedIn() && request.auth.uid == userId && validStudentProfile(userId);
+      allow get: if (signedIn() && request.auth.uid == userId) || activeAdmin();
+      allow list: if activeAdmin();
+      allow update: if activeAdmin()
+        && resource.data.get('role', 'student') == 'student'
+        && request.resource.data.keys().hasOnly(['uid','name','email','registrationNumber','department','role','isActive','createdAt','statusUpdatedAt','statusUpdatedBy','statusReason'])
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.name == resource.data.name
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.registrationNumber == resource.data.registrationNumber
+        && request.resource.data.department == resource.data.department
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.role == 'student'
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.isActive is bool
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isActive','statusUpdatedAt','statusUpdatedBy','statusReason'])
+        && request.resource.data.statusUpdatedAt == request.time
+        && request.resource.data.statusUpdatedBy == request.auth.uid
+        && (request.resource.data.statusReason == null || (request.resource.data.statusReason is string && request.resource.data.statusReason.size() <= 300));
+      allow delete: if false;
+    }
+
+    function settingsPath() {
+      return /databases/$(database)/documents/settings/library;
+    }
+
+    function maximumLoans() {
+      return exists(settingsPath()) ? get(settingsPath()).data.maxActiveLoans : 3;
+    }
+
+    function durationDays() {
+      return exists(settingsPath()) ? get(settingsPath()).data.loanDurationDays : 14;
+    }
+
+    function expectedFineDays(dueAt, returnedAt, graceDays) {
+      let graceEndsAt = dueAt + duration.value(graceDays, 'd');
+      let lateMillis = returnedAt.toMillis() - graceEndsAt.toMillis();
+      // Firestore Rules supports floor reliably; subtracting one millisecond
+      // implements ceiling division for positive integer milliseconds.
+      return lateMillis <= 0 ? 0 : math.floor((lateMillis - 1) / 86400000) + 1;
+    }
+
+    function fineSettingsValid(d) {
+      return (!('finePerDay' in d) || (d.finePerDay is int && d.finePerDay >= 0 && d.finePerDay <= 1000000))
+        && (!('fineCurrency' in d) || (d.fineCurrency is string && d.fineCurrency.matches('^[A-Z]{3}$')))
+        && (!('fineGraceDays' in d) || (d.fineGraceDays is int && d.fineGraceDays >= 0 && d.fineGraceDays <= 365))
+        && (!('finesEnabled' in d) || d.finesEnabled is bool)
+        && (!('blockBorrowingWithUnpaidFines' in d) || d.blockBorrowingWithUnpaidFines == false);
+    }
+
+    function queuePath(bookId) {
+      return /databases/$(database)/documents/reservation_queues/$(bookId);
+    }
+
+    function queueData(bookId) {
+      let p = queuePath(bookId);
+      return exists(p) ? get(p).data : {'waitingCount': 0, 'heldCount': 0};
+    }
+
+    function validSettings(d) {
+      return d.keys().hasAll(['maxActiveLoans','loanDurationDays','adminApprovalRequired','updatedAt'])
+        && d.keys().hasOnly(['maxActiveLoans','loanDurationDays','adminApprovalRequired','updatedAt','maxActiveReservations','reservationClaimHours','extensionDurationDays','maxExtensionsPerLoan','allowOverdueExtensions','blockExtensionWhenReserved','finePerDay','fineCurrency','fineGraceDays','finesEnabled','blockBorrowingWithUnpaidFines'])
+        && d.maxActiveLoans is int && d.maxActiveLoans >= 1 && d.maxActiveLoans <= 20
+        && d.loanDurationDays is int && d.loanDurationDays >= 1 && d.loanDurationDays <= 90
+        && (!('maxActiveReservations' in d) || (d.maxActiveReservations is int && d.maxActiveReservations >= 1 && d.maxActiveReservations <= 10))
+        && (!('reservationClaimHours' in d) || (d.reservationClaimHours is int && d.reservationClaimHours >= 1 && d.reservationClaimHours <= 168))
+        && (!('extensionDurationDays' in d) || (d.extensionDurationDays is int && d.extensionDurationDays >= 1 && d.extensionDurationDays <= 30))
+        && (!('maxExtensionsPerLoan' in d) || (d.maxExtensionsPerLoan is int && d.maxExtensionsPerLoan >= 0 && d.maxExtensionsPerLoan <= 3))
+        && (!('allowOverdueExtensions' in d) || d.allowOverdueExtensions is bool)
+        && (!('blockExtensionWhenReserved' in d) || d.blockExtensionWhenReserved is bool)
+        && fineSettingsValid(d)
+        && d.adminApprovalRequired == true && d.updatedAt == request.time;
+    }
+
+    function validBook(d, bookId) {
+      return d.keys().hasAll(['id','title','author','isbn','category','description','publisher','publicationYear','shelfLocation','totalCopies','availableCopies','isActive','createdAt','updatedAt'])
+        && d.keys().hasOnly(['id','title','author','isbn','category','description','publisher','publicationYear','shelfLocation','totalCopies','availableCopies','isActive','createdAt','updatedAt','coverUrl','openLibraryWorkId','openLibraryEditionId','metadataSource','lastBorrowRequestId','lastBorrowLoanId','lastReturnLoanId'])
+        && d.id == bookId
+        && d.title is string && d.title.size() >= 1 && d.title.size() <= 160
+        && d.author is string && d.author.size() >= 1 && d.author.size() <= 120
+        && d.isbn is string && d.isbn.size() <= 20
+        && d.category is string && d.category in ['Computer Science','Engineering','Mathematics','Physics','Chemistry','Biology','Business and Management','Economics','English and Literature','History','Social Sciences','Islamic Studies','General Knowledge','Other']
+        && d.description is string && d.description.size() <= 2000
+        && d.publisher is string && d.publisher.size() <= 120
+        && (d.publicationYear == null || (d.publicationYear is int && d.publicationYear >= 1000 && d.publicationYear <= 2100))
+        && d.shelfLocation is string && d.shelfLocation.size() <= 80
+        && d.totalCopies is int && d.totalCopies >= 0 && d.totalCopies <= 100000
+        && d.availableCopies is int && d.availableCopies >= 0 && d.availableCopies <= d.totalCopies
+        && d.isActive is bool
+        && (!('coverUrl' in d) || d.coverUrl == null || (d.coverUrl is string && d.coverUrl.size() <= 300 && d.coverUrl.matches('^https://covers[.]openlibrary[.]org/b/(id|olid|isbn)/[A-Za-z0-9-]+-[SML][.]jpg([?]default=false)?$')))
+        && (!('openLibraryWorkId' in d) || d.openLibraryWorkId == null || (d.openLibraryWorkId is string && d.openLibraryWorkId.matches('^OL[0-9]+W$')))
+        && (!('openLibraryEditionId' in d) || d.openLibraryEditionId == null || (d.openLibraryEditionId is string && d.openLibraryEditionId.matches('^OL[0-9]+M$')))
+        && (!('metadataSource' in d) || d.metadataSource in ['manual','openlibrary'])
+        && (!('lastBorrowRequestId' in d) || d.lastBorrowRequestId is string)
+        && (!('lastBorrowLoanId' in d) || d.lastBorrowLoanId is string)
+        && (!('lastReturnLoanId' in d) || d.lastReturnLoanId is string)
+        && d.createdAt is timestamp && d.updatedAt is timestamp;
+    }
+
+    function markersUnchanged() {
+      return request.resource.data.get('lastBorrowRequestId', null) == resource.data.get('lastBorrowRequestId', null)
+        && request.resource.data.get('lastBorrowLoanId', null) == resource.data.get('lastBorrowLoanId', null)
+        && request.resource.data.get('lastReturnLoanId', null) == resource.data.get('lastReturnLoanId', null);
+    }
+
+    function validRequestCreate(d, requestId) {
+      let p = get(userPath(request.auth.uid)).data;
+      let book = get(/databases/$(database)/documents/books/$(d.bookId)).data;
+      let accountPath = /databases/$(database)/documents/loan_accounts/$(request.auth.uid);
+      let lockPath = /databases/$(database)/documents/borrow_locks/$(request.auth.uid + '__' + d.bookId);
+      let afterLock = getAfter(lockPath).data;
+      let reservationId = d.get('reservationId', null);
+      let queue = queueData(d.bookId);
+      let reservationLockPath = /databases/$(database)/documents/reservation_locks/$(request.auth.uid + '__' + d.bookId);
+      let reservation = reservationId is string ? getAfter(/databases/$(database)/documents/reservations/$(reservationId)).data : {};
+      return signedIn()
+        && d.keys().hasAll(['id','studentId','studentName','studentEmail','bookId','bookTitle','bookAuthor','coverUrl','status','createdAt','processedAt','processedBy','rejectionReason'])
+        && d.keys().hasOnly(['id','studentId','studentName','studentEmail','bookId','bookTitle','bookAuthor','coverUrl','status','createdAt','processedAt','processedBy','rejectionReason','issuedBookId','reservationId'])
+        && !('issuedBookId' in d)
+        && d.id == requestId && d.studentId == request.auth.uid
+        && p.uid == request.auth.uid && p.role == 'student' && p.isActive == true
+        && p.email == request.auth.token.email
+        && d.studentName == p.name && d.studentEmail == p.email
+        && d.bookId is string && d.bookTitle == book.title && d.bookAuthor == book.author
+        && d.coverUrl == book.get('coverUrl', null)
+        && book.isActive == true && book.availableCopies is int && book.availableCopies > 0
+        && d.status == 'pending' && d.createdAt == request.time
+        && d.processedAt == null && d.processedBy == null && d.rejectionReason == null
+        && ((reservationId == null && book.availableCopies > queue.heldCount && queue.waitingCount == 0 && !exists(reservationLockPath))
+          || (reservationId is string && reservation.status == 'claimed'
+            && reservation.studentId == request.auth.uid && reservation.bookId == d.bookId
+            && reservation.linkedRequestId == requestId
+            && reservation.claimDeadline > request.time
+            && queue.heldCount > 0
+            && (!exists(accountPath) || get(accountPath).data.activeLoans < maximumLoans())))
+        && existsAfter(lockPath)
+        && afterLock.studentId == request.auth.uid
+        && afterLock.bookId == d.bookId
+        && afterLock.requestId == requestId
+        && afterLock.get('reservationId', null) == reservationId
+        && afterLock.status == 'pending';
+    }
+
+
+    function pendingLockMatches(studentId, bookId, requestId) {
+      let path = /databases/$(database)/documents/borrow_locks/$(studentId + '__' + bookId);
+      let lock = get(path).data;
+      return lock.studentId == studentId && lock.bookId == bookId
+        && lock.requestId == requestId && lock.status == 'pending';
+    }
+
+    function activeLockAfter(studentId, bookId, requestId) {
+      let path = /databases/$(database)/documents/borrow_locks/$(studentId + '__' + bookId);
+      let lock = getAfter(path).data;
+      return lock.studentId == studentId && lock.bookId == bookId
+        && lock.requestId == requestId && lock.loanId == requestId
+        && lock.status == 'active';
+    }
+
+    function pendingRequestAfterMatches(requestId, studentId, bookId) {
+      let req = getAfter(/databases/$(database)/documents/issue_requests/$(requestId)).data;
+      return req.status == 'pending' && req.studentId == studentId && req.bookId == bookId;
+    }
+
+    function newLoanAfterMatches(loanId, studentId, bookId) {
+      let path = /databases/$(database)/documents/issued_books/$(loanId);
+      let loan = getAfter(path).data;
+      return !exists(path) && loan.status == 'active'
+        && loan.studentId == studentId && loan.bookId == bookId;
+    }
+
+    function requestAfterHasStatus(requestId, status, studentId, bookId) {
+      let req = getAfter(/databases/$(database)/documents/issue_requests/$(requestId)).data;
+      return req.id == requestId && req.status == status
+        && req.studentId == studentId && req.bookId == bookId;
+    }
+
+    function loanReturnAfterMatches(loanId, studentId, bookId) {
+      let path = /databases/$(database)/documents/issued_books/$(loanId);
+      let before = get(path).data;
+      let after = getAfter(path).data;
+      return before.status == 'active' && after.status == 'returned'
+        && before.studentId == studentId && after.studentId == studentId
+        && before.bookId == bookId && after.bookId == bookId;
+    }
+
+    function validIssueInventoryTransition(bookId, requestId, availableCopies) {
+      let path = /databases/$(database)/documents/issue_requests/$(requestId);
+      let before = get(path).data;
+      let after = getAfter(path).data;
+      let queue = queueData(bookId);
+      let reservationId = after.get('reservationId', null);
+      return before.status == 'pending' && after.status == 'approved'
+        && after.bookId == bookId && after.issuedBookId == requestId
+        && (reservationId == null
+          ? queue.waitingCount == 0 && availableCopies > queue.heldCount
+          : (queue.heldCount > 0
+            && getAfter(queuePath(bookId)).data.heldCount == queue.heldCount - 1
+            && getAfter(/databases/$(database)/documents/reservations/$(reservationId)).data.status == 'claimed'
+            && getAfter(/databases/$(database)/documents/reservation_queue_entries/$(reservationId)).data.status == 'consumed'));
+    }
+
+    function reservationHoldReleased(reservationId, studentId, bookId, reservationStatus, entryStatus) {
+      let queue = get(queuePath(bookId)).data;
+      let queueAfter = getAfter(queuePath(bookId)).data;
+      let reservation = getAfter(/databases/$(database)/documents/reservations/$(reservationId)).data;
+      let entry = getAfter(/databases/$(database)/documents/reservation_queue_entries/$(reservationId)).data;
+      let lockPath = /databases/$(database)/documents/reservation_locks/$(studentId + '__' + bookId);
+      return reservation.status == reservationStatus
+        && reservation.studentId == studentId && reservation.bookId == bookId
+        && entry.status == entryStatus
+        && queueAfter.heldCount == queue.heldCount - 1
+        && queueAfter.eventReservationId == reservationId
+        && !existsAfter(lockPath);
+    }
+
+    function reservationConsumed(reservationId, studentId, bookId) {
+      let reservation = getAfter(/databases/$(database)/documents/reservations/$(reservationId)).data;
+      let entry = getAfter(/databases/$(database)/documents/reservation_queue_entries/$(reservationId)).data;
+      let lockPath = /databases/$(database)/documents/reservation_locks/$(studentId + '__' + bookId);
+      return reservation.status == 'claimed'
+        && reservation.studentId == studentId && reservation.bookId == bookId
+        && entry.status == 'consumed'
+        && !existsAfter(lockPath);
+    }
+
+    match /books/{bookId} {
+      allow get, list: if activeAdmin() || (activeStudent() && resource.data.isActive == true);
+      allow create: if activeAdmin() && validBook(request.resource.data, bookId)
+        && request.resource.data.availableCopies == request.resource.data.totalCopies
+        && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time;
+      allow update: if request.resource.data.id == resource.data.id
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && (
+          (activeAdmin()
+            && request.resource.data.totalCopies - request.resource.data.availableCopies == resource.data.totalCopies - resource.data.availableCopies
+            && markersUnchanged()
+            && validBook(request.resource.data, bookId))
+          || (request.resource.data.totalCopies == resource.data.totalCopies
+            && request.resource.data.availableCopies == resource.data.availableCopies - 1
+            && request.resource.data.get('lastBorrowRequestId', null) is string
+            && request.resource.data.get('lastBorrowLoanId', null) == request.resource.data.get('lastBorrowRequestId', null)
+            && request.resource.data.get('lastReturnLoanId', null) == resource.data.get('lastReturnLoanId', null)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['availableCopies','updatedAt','lastBorrowRequestId','lastBorrowLoanId'])
+            && validIssueInventoryTransition(bookId, request.resource.data.get('lastBorrowRequestId', null), resource.data.availableCopies))
+          || (request.resource.data.totalCopies == resource.data.totalCopies
+            && request.resource.data.availableCopies == resource.data.availableCopies + 1
+            && request.resource.data.lastReturnLoanId is string
+            && request.resource.data.get('lastBorrowRequestId', null) == resource.data.get('lastBorrowRequestId', null)
+            && request.resource.data.get('lastBorrowLoanId', null) == resource.data.get('lastBorrowLoanId', null)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['availableCopies','updatedAt','lastReturnLoanId'])
+            && get(/databases/$(database)/documents/issued_books/$(request.resource.data.lastReturnLoanId)).data.status == 'active'
+            && getAfter(/databases/$(database)/documents/issued_books/$(request.resource.data.lastReturnLoanId)).data.status == 'returned'
+            && getAfter(/databases/$(database)/documents/issued_books/$(request.resource.data.lastReturnLoanId)).data.bookId == bookId)
+        );
+      allow delete: if false;
+    }
+
+    function validLoanCreate(d, loanId) {
+      let requestPath = /databases/$(database)/documents/issue_requests/$(d.requestId);
+      let requestBefore = get(requestPath).data;
+      let requestAfter = getAfter(requestPath).data;
+      let student = get(userPath(d.studentId)).data;
+      let book = getAfter(/databases/$(database)/documents/books/$(d.bookId)).data;
+      let lockPath = /databases/$(database)/documents/borrow_locks/$(d.studentId + '__' + d.bookId);
+      let afterLock = getAfter(lockPath).data;
+      let accountPath = /databases/$(database)/documents/loan_accounts/$(d.studentId);
+      let afterAccount = getAfter(accountPath).data;
+      let config = exists(settingsPath()) ? get(settingsPath()).data : {'maxActiveLoans': 3, 'loanDurationDays': 14, 'finePerDay': 10, 'fineCurrency': 'PKR', 'fineGraceDays': 0, 'finesEnabled': true, 'blockBorrowingWithUnpaidFines': false};
+      let days = config.loanDurationDays;
+      return d.keys().hasAll(['id','requestId','studentId','studentName','bookId','bookTitle','bookAuthor','coverUrl','status','issuedAt','dueAt','returnedAt','returnedBy'])
+        && d.keys().hasOnly(['id','requestId','studentId','studentName','bookId','bookTitle','bookAuthor','coverUrl','status','issuedAt','dueAt','returnedAt','returnedBy','approvedExtensions','lastExtensionRequestId','finePerDay','fineCurrency','fineGraceDays','finesEnabled'])
+        && d.keys().hasAll(['finePerDay','fineCurrency','fineGraceDays','finesEnabled'])
+        && d.id == loanId && loanId == d.requestId
+        && d.status == 'active' && d.studentId is string && d.bookId is string
+        && d.studentName == student.name && student.role == 'student' && student.isActive == true
+        && d.bookTitle == book.title && d.bookAuthor == book.author && d.coverUrl == book.get('coverUrl', null)
+        && book.isActive == true && book.get('lastBorrowLoanId', null) == loanId
+        && book.availableCopies >= 0
+        && d.issuedAt == request.time
+        && d.dueAt is timestamp
+        && d.dueAt >= request.time + duration.value(days, 'd') - duration.value(5, 'm')
+        && d.dueAt <= request.time + duration.value(days, 'd') + duration.value(5, 'm')
+        && d.returnedAt == null && d.returnedBy == null
+        && d.get('approvedExtensions', 0) == 0
+        && d.get('lastExtensionRequestId', null) == null
+        && d.finePerDay == config.get('finePerDay', 10)
+        && d.fineCurrency == config.get('fineCurrency', 'PKR')
+        && d.fineGraceDays == config.get('fineGraceDays', 0)
+        && d.finesEnabled == config.get('finesEnabled', true)
+        && d.finePerDay is int && d.finePerDay >= 0 && d.finePerDay <= 1000000
+        && d.fineCurrency is string && d.fineCurrency.matches('^[A-Z]{3}$')
+        && d.fineGraceDays is int && d.fineGraceDays >= 0 && d.fineGraceDays <= 365
+        && d.finesEnabled is bool
+        && requestBefore.status == 'pending'
+        && requestAfter.status == 'approved'
+        && requestAfter.studentId == d.studentId
+        && requestAfter.bookId == d.bookId
+        && requestAfter.issuedBookId == loanId
+        && afterLock.studentId == d.studentId
+        && afterLock.bookId == d.bookId
+        && afterLock.requestId == d.requestId
+        && afterLock.loanId == loanId
+        && afterLock.status == 'active'
+        && afterAccount.lastLoanId == loanId
+        && afterAccount.activeLoans <= config.maxActiveLoans
+        && config.get('blockBorrowingWithUnpaidFines', false) == false;
+    }
+
+    function validLoanExtension(d, old, loanId) {
+      let requestId = d.get('lastExtensionRequestId', null);
+      let requestPath = /databases/$(database)/documents/extension_requests/$(requestId);
+      let before = get(requestPath).data;
+      let after = getAfter(requestPath).data;
+      let queue = queueData(old.bookId);
+      let config = exists(settingsPath()) ? get(settingsPath()).data : {};
+      let days = config.get('extensionDurationDays', 7);
+      return old.status == 'active' && d.status == 'active'
+        && d.diff(old).affectedKeys().hasOnly(['dueAt','approvedExtensions','lastExtensionRequestId'])
+        && d.id == old.id && d.studentId == old.studentId && d.bookId == old.bookId
+        && d.dueAt == old.dueAt + duration.value(days, 'd')
+        && d.get('approvedExtensions', 0) == old.get('approvedExtensions', 0) + 1
+        && d.lastExtensionRequestId is string
+        && before.status == 'pending' && after.status == 'approved'
+        && before.id == requestId && after.id == requestId
+        && before.loanId == loanId && after.loanId == loanId
+        && before.studentId == old.studentId && after.studentId == old.studentId
+        && before.bookId == old.bookId && after.bookId == old.bookId
+        && before.currentDueAt == old.dueAt && after.currentDueAt == old.dueAt
+        && after.approvedDueAt == d.dueAt
+        && after.processedAt == request.time && after.processedBy == request.auth.uid
+        && (config.get('allowOverdueExtensions', false) == true || old.dueAt >= request.time)
+        && (config.get('blockExtensionWhenReserved', true) == false || queue.waitingCount == 0)
+        && d.get('approvedExtensions', 0) <= config.get('maxExtensionsPerLoan', 1);
+    }
+
+    function requestTransitionForNewLoan(requestId, studentId) {
+      let p = /databases/$(database)/documents/issue_requests/$(requestId);
+      let before = get(p).data;
+      let after = getAfter(p).data;
+      return before.status == 'pending' && before.studentId == studentId
+        && after.status == 'approved' && after.issuedBookId == requestId;
+    }
+
+    function validFineCreate(d, fineId) {
+      let loanPath = /databases/$(database)/documents/issued_books/$(fineId);
+      let loan = get(loanPath).data;
+      let days = expectedFineDays(loan.dueAt, loan.returnedAt, loan.get('fineGraceDays', 0));
+      return activeAdmin()
+        && d.keys().hasAll(['id','loanId','studentId','studentName','bookId','bookTitle','effectiveDueAt','returnedAt','chargeableOverdueDays','dailyFineRate','amount','currency','status','assessedAt','paidAt','paidBy','paymentReference'])
+        && d.keys().hasOnly(['id','loanId','studentId','studentName','bookId','bookTitle','effectiveDueAt','returnedAt','chargeableOverdueDays','dailyFineRate','amount','currency','status','assessedAt','paidAt','paidBy','paymentReference'])
+        && d.id == fineId && d.loanId == fineId
+        && loan.status == 'returned'
+        && loan.finePolicyEvaluatedAt == loan.returnedAt
+        && d.studentId == loan.studentId && d.studentName == loan.studentName
+        && d.bookId == loan.bookId && d.bookTitle == loan.bookTitle
+        && d.effectiveDueAt == loan.dueAt && d.returnedAt == loan.returnedAt
+        && loan.get('finesEnabled', true) == true
+        && d.dailyFineRate == loan.get('finePerDay', 10)
+        && d.currency == loan.get('fineCurrency', 'PKR')
+        && d.chargeableOverdueDays == days && days > 0
+        && d.amount == days * d.dailyFineRate
+        && d.amount is int && d.amount > 0 && d.amount <= 9000000000000000
+        && d.dailyFineRate is int && d.dailyFineRate > 0 && d.dailyFineRate <= 1000000
+        && d.currency is string && d.currency.matches('^[A-Z]{3}$')
+        && d.status == 'unpaid' && d.assessedAt == loan.returnedAt
+        && d.paidAt == null && d.paidBy == null && d.paymentReference == null;
+    }
+
+    function validFinePayment(d, old, fineId) {
+      let notificationId = 'fine_' + fineId + '_paid';
+      let notification = getAfter(/databases/$(database)/documents/notifications/$(notificationId)).data;
+      return activeAdmin() && old.status == 'unpaid' && d.status == 'paid'
+        && d.diff(old).affectedKeys().hasOnly(['status','paidAt','paidBy','paymentReference'])
+        && d.id == old.id && d.loanId == old.loanId
+        && d.studentId == old.studentId && d.bookId == old.bookId
+        && d.bookTitle == old.bookTitle && d.studentName == old.studentName
+        && d.effectiveDueAt == old.effectiveDueAt && d.returnedAt == old.returnedAt
+        && d.chargeableOverdueDays == old.chargeableOverdueDays
+        && d.dailyFineRate == old.dailyFineRate && d.amount == old.amount
+        && d.currency == old.currency && d.assessedAt == old.assessedAt
+        && d.paidAt == request.time && d.paidBy == request.auth.uid
+        && (d.paymentReference == null || (d.paymentReference is string && d.paymentReference.size() <= 200))
+        && notification.studentId == old.studentId && notification.eventId == fineId
+        && notification.type == 'fine_paid' && notification.createdAt == request.time;
+    }
+
+    function validLoanReturn(d, old) {
+      let bookPath = /databases/$(database)/documents/books/$(old.bookId);
+      let book = get(bookPath).data;
+      let bookAfter = getAfter(bookPath).data;
+      let accountPath = /databases/$(database)/documents/loan_accounts/$(old.studentId);
+      let account = get(accountPath).data;
+      let accountAfter = getAfter(accountPath).data;
+      let lockPath = /databases/$(database)/documents/borrow_locks/$(old.studentId + '__' + old.bookId);
+      let lock = get(lockPath).data;
+      return old.status == 'active' && d.status == 'returned'
+        && d.keys().hasAll(['id','requestId','studentId','studentName','bookId','bookTitle','bookAuthor','coverUrl','status','issuedAt','dueAt','returnedAt','returnedBy'])
+        && d.keys().hasOnly(['id','requestId','studentId','studentName','bookId','bookTitle','bookAuthor','coverUrl','status','issuedAt','dueAt','returnedAt','returnedBy','approvedExtensions','lastExtensionRequestId','finePerDay','fineCurrency','fineGraceDays','finesEnabled','finePolicyEvaluatedAt'])
+        && d.id == old.id && d.requestId == old.requestId
+        && d.studentId == old.studentId && d.bookId == old.bookId
+        && d.studentName == old.studentName && d.bookTitle == old.bookTitle
+        && d.bookAuthor == old.bookAuthor && d.coverUrl == old.coverUrl
+        && d.issuedAt == old.issuedAt && d.dueAt == old.dueAt
+        && d.get('approvedExtensions', 0) == old.get('approvedExtensions', 0)
+        && d.get('lastExtensionRequestId', null) == old.get('lastExtensionRequestId', null)
+        && d.get('finePerDay', 10) == old.get('finePerDay', 10)
+        && d.get('fineCurrency', 'PKR') == old.get('fineCurrency', 'PKR')
+        && d.get('fineGraceDays', 0) == old.get('fineGraceDays', 0)
+        && d.get('finesEnabled', true) == old.get('finesEnabled', true)
+        && d.returnedAt == request.time && d.returnedBy == request.auth.uid
+        && d.diff(old).affectedKeys().hasOnly(['status','returnedAt','returnedBy','finePolicyEvaluatedAt'])
+        && d.finePolicyEvaluatedAt == request.time
+        && bookAfter.get('lastReturnLoanId', null) == old.id
+        && bookAfter.availableCopies == book.availableCopies + 1
+        && accountAfter.activeLoans == account.activeLoans - 1
+        && accountAfter.lastLoanId == old.id
+        && lock.status == 'active' && lock.loanId == old.id
+        && lock.studentId == old.studentId && lock.bookId == old.bookId
+        && !existsAfter(lockPath);
+    }
+
+    match /issue_requests/{requestId} {
+      allow get, list: if activeAdmin() || (activeStudent() && resource.data.studentId == request.auth.uid);
+      allow create: if validRequestCreate(request.resource.data, requestId);
+      allow update: if activeAdmin() && resource.data.status == 'pending'
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.studentId == resource.data.studentId
+        && request.resource.data.studentName == resource.data.studentName
+        && request.resource.data.studentEmail == resource.data.studentEmail
+        && request.resource.data.get('reservationId', null) == resource.data.get('reservationId', null)
+        && request.resource.data.bookId == resource.data.bookId
+        && request.resource.data.bookTitle == resource.data.bookTitle
+        && request.resource.data.bookAuthor == resource.data.bookAuthor
+        && request.resource.data.coverUrl == resource.data.coverUrl
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','processedAt','processedBy','rejectionReason','issuedBookId'])
+        && request.resource.data.processedAt == request.time
+        && request.resource.data.processedBy == request.auth.uid
+        && ((request.resource.data.status == 'approved'
+              && request.resource.data.rejectionReason == null
+              && request.resource.data.issuedBookId == requestId
+              && pendingLockMatches(resource.data.studentId, resource.data.bookId, requestId)
+              && activeLockAfter(resource.data.studentId, resource.data.bookId, requestId)
+              && (resource.data.get('reservationId', null) == null
+                || reservationConsumed(resource.data.reservationId, resource.data.studentId, resource.data.bookId)))
+          || (request.resource.data.status == 'rejected'
+              && (request.resource.data.rejectionReason == null
+                || (request.resource.data.rejectionReason is string && request.resource.data.rejectionReason.size() <= 500))
+              && !('issuedBookId' in request.resource.data)
+              && pendingLockMatches(resource.data.studentId, resource.data.bookId, requestId)
+              && !existsAfter(/databases/$(database)/documents/borrow_locks/$(resource.data.studentId + '__' + resource.data.bookId))
+              && (resource.data.get('reservationId', null) == null
+                || reservationHoldReleased(resource.data.reservationId, resource.data.studentId, resource.data.bookId, 'cancelled', 'cancelled'))));
+      allow update: if activeStudent()
+        && resource.data.studentId == request.auth.uid
+        && resource.data.status == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','processedAt'])
+        && request.resource.data.status == 'cancelled'
+        && request.resource.data.processedAt == request.time
+        && pendingLockMatches(resource.data.studentId, resource.data.bookId, requestId)
+        && !existsAfter(/databases/$(database)/documents/borrow_locks/$(resource.data.studentId + '__' + resource.data.bookId))
+        && (resource.data.get('reservationId', null) == null
+          || reservationHoldReleased(resource.data.reservationId, resource.data.studentId, resource.data.bookId, 'cancelled', 'cancelled'));
+      allow update: if resource.data.status == 'pending'
+        && resource.data.get('reservationId', null) is string
+        && request.resource.data.status == 'expired'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','processedAt','processedBy'])
+        && request.resource.data.processedAt == request.time
+        && (activeAdmin() ? request.resource.data.processedBy == request.auth.uid
+          : (activeStudent() && resource.data.studentId == request.auth.uid && request.resource.data.processedBy == null))
+        && get(/databases/$(database)/documents/reservations/$(resource.data.reservationId)).data.claimDeadline <= request.time
+        && reservationHoldReleased(resource.data.reservationId, resource.data.studentId, resource.data.bookId, 'expired', 'expired');
+      allow update: if activeAdmin() && resource.data.status == 'pending'
+        && resource.data.get('reservationId', null) is string
+        && request.resource.data.status == 'cancelled'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','processedAt','processedBy'])
+        && request.resource.data.processedAt == request.time
+        && request.resource.data.processedBy == request.auth.uid
+        && reservationHoldReleased(resource.data.reservationId, resource.data.studentId, resource.data.bookId, 'cancelled', 'cancelled');
+      allow delete: if false;
+    }
+
+    match /issued_books/{loanId} {
+      allow get, list: if activeAdmin() || (activeStudent() && resource.data.studentId == request.auth.uid);
+      allow create: if validLoanCreate(request.resource.data, loanId);
+      allow update: if activeAdmin() && (validLoanReturn(request.resource.data, resource.data)
+        || validLoanExtension(request.resource.data, resource.data, loanId));
+      allow delete: if false;
+    }
+
+    match /extension_requests/{requestId} {
+      allow get, list: if activeAdmin() || (activeStudent() && resource.data.studentId == request.auth.uid);
+      allow create: if activeStudent()
+        && validExtensionRequestCreate(request.resource.data, requestId);
+      allow update: if resource.data.status == 'pending'
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.loanId == resource.data.loanId
+        && request.resource.data.studentId == resource.data.studentId
+        && request.resource.data.bookId == resource.data.bookId
+        && request.resource.data.currentDueAt == resource.data.currentDueAt
+        && request.resource.data.durationDays == resource.data.durationDays
+        && request.resource.data.requestedAt == resource.data.requestedAt
+        && request.resource.data.studentName == resource.data.studentName
+        && request.resource.data.bookTitle == resource.data.bookTitle
+        && request.resource.data.reason == resource.data.reason
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','processedAt','processedBy','approvedDueAt','rejectionReason'])
+        && request.resource.data.processedAt == request.time
+        && !existsAfter(/databases/$(database)/documents/extension_locks/$(resource.data.loanId))
+        && ((activeStudent() && resource.data.studentId == request.auth.uid
+              && request.resource.data.status == 'cancelled'
+              && request.resource.data.processedBy == null
+              && request.resource.data.approvedDueAt == null
+              && request.resource.data.rejectionReason == null)
+          || (activeAdmin() && request.resource.data.processedBy == request.auth.uid
+            && ((request.resource.data.status == 'rejected'
+                  && request.resource.data.approvedDueAt == null
+                  && (request.resource.data.rejectionReason == null || (request.resource.data.rejectionReason is string && request.resource.data.rejectionReason.size() <= 500)))
+              || (request.resource.data.status == 'approved'
+                  && request.resource.data.rejectionReason == null
+                  && request.resource.data.approvedDueAt is timestamp
+                  && getAfter(/databases/$(database)/documents/issued_books/$(resource.data.loanId)).data.dueAt == request.resource.data.approvedDueAt
+                  && getAfter(/databases/$(database)/documents/issued_books/$(resource.data.loanId)).data.lastExtensionRequestId == requestId))));
+      allow delete: if false;
+    }
+
+    function validExtensionRequestCreate(d, requestId) {
+      let loanPath = /databases/$(database)/documents/issued_books/$(d.loanId);
+      let loan = get(loanPath).data;
+      let config = exists(settingsPath()) ? get(settingsPath()).data : {};
+      let waiting = queueData(d.bookId).waitingCount;
+      let lockPath = /databases/$(database)/documents/extension_locks/$(d.loanId);
+      return d.keys().hasAll(['id','loanId','studentId','studentName','bookId','bookTitle','currentDueAt','durationDays','reason','status','requestedAt','processedAt','processedBy','approvedDueAt','rejectionReason'])
+        && d.keys().hasOnly(['id','loanId','studentId','studentName','bookId','bookTitle','currentDueAt','durationDays','reason','status','requestedAt','processedAt','processedBy','approvedDueAt','rejectionReason'])
+        && d.id == requestId && d.studentId == request.auth.uid
+        && d.studentName is string && d.studentName.size() >= 2 && d.studentName.size() <= 100
+        && d.status == 'pending' && d.requestedAt == request.time
+        && d.processedAt == null && d.processedBy == null
+        && d.approvedDueAt == null && d.rejectionReason == null
+        && (d.reason == null || (d.reason is string && d.reason.size() <= 500))
+        && loan.status == 'active' && loan.studentId == request.auth.uid && loan.bookId == d.bookId
+        && loan.studentName == d.studentName && loan.bookTitle == d.bookTitle
+        && loan.dueAt == d.currentDueAt
+        && d.durationDays == config.get('extensionDurationDays', 7)
+        && (config.get('allowOverdueExtensions', false) == true || loan.dueAt >= request.time)
+        && loan.get('approvedExtensions', 0) < config.get('maxExtensionsPerLoan', 1)
+        && (config.get('blockExtensionWhenReserved', true) == false || waiting == 0)
+        && !exists(lockPath)
+        && getAfter(lockPath).data.requestId == requestId;
+    }
+
+    match /extension_locks/{loanId} {
+      allow get: if activeAdmin() || (activeStudent()
+        && (!exists(/databases/$(database)/documents/extension_locks/$(loanId))
+          || resource.data.studentId == request.auth.uid));
+      allow list: if activeAdmin();
+      allow create: if activeStudent()
+        && request.resource.data.keys().hasAll(['loanId','requestId','studentId','createdAt'])
+        && request.resource.data.keys().hasOnly(['loanId','requestId','studentId','createdAt'])
+        && request.resource.data.loanId == loanId
+        && request.resource.data.studentId == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && getAfter(/databases/$(database)/documents/extension_requests/$(request.resource.data.requestId)).data.status == 'pending'
+        && getAfter(/databases/$(database)/documents/extension_requests/$(request.resource.data.requestId)).data.loanId == loanId;
+      allow delete: if (resource.data.studentId == request.auth.uid && activeStudent()
+            && getAfter(/databases/$(database)/documents/extension_requests/$(resource.data.requestId)).data.status == 'cancelled')
+        || (activeAdmin() && getAfter(/databases/$(database)/documents/extension_requests/$(resource.data.requestId)).data.status in ['approved','rejected']);
+      allow update: if false;
+    }
+
+    function validReservationCreate(d, reservationId) {
+      let book = get(/databases/$(database)/documents/books/$(d.bookId)).data;
+      let queue = getAfter(queuePath(d.bookId)).data;
+      let entry = getAfter(/databases/$(database)/documents/reservation_queue_entries/$(reservationId)).data;
+      let borrowLock = /databases/$(database)/documents/borrow_locks/$(request.auth.uid + '__' + d.bookId);
+      let reservationLock = /databases/$(database)/documents/reservation_locks/$(request.auth.uid + '__' + d.bookId);
+      return activeStudent()
+        && d.keys().hasAll(['id','studentId','studentName','studentEmail','bookId','bookTitle','bookAuthor','coverUrl','status','queueOrder','reservedAt','availableAt','claimDeadline','cancelledAt','linkedRequestId','updatedAt'])
+        && d.keys().hasOnly(['id','studentId','studentName','studentEmail','bookId','bookTitle','bookAuthor','coverUrl','status','queueOrder','reservedAt','availableAt','claimDeadline','cancelledAt','linkedRequestId','claimedAt','updatedAt'])
+        && d.id == reservationId && d.studentId == request.auth.uid
+        && d.status == 'waiting' && d.queueOrder is int && d.queueOrder > 0
+        && d.reservedAt == request.time && d.updatedAt == request.time
+        && d.availableAt == null && d.claimDeadline == null && d.cancelledAt == null && d.linkedRequestId == null
+        && book.isActive == true && book.availableCopies <= queue.heldCount
+        && book.title == d.bookTitle && book.author == d.bookAuthor && book.get('coverUrl', null) == d.coverUrl
+        && !exists(borrowLock) && !exists(reservationLock)
+        && queue.tailReservationId == reservationId && queue.lastOrder == d.queueOrder
+        && entry.status == 'waiting' && entry.reservationId == reservationId
+        && entry.bookId == d.bookId && entry.queueOrder == d.queueOrder;
+    }
+
+    match /reservations/{reservationId} {
+      allow get, list: if activeAdmin() || (activeStudent() && resource.data.studentId == request.auth.uid);
+      allow create: if validReservationCreate(request.resource.data, reservationId);
+      allow update: if resource.data.studentId == request.resource.data.studentId
+        && ((resource.data.status == 'waiting'
+              && request.resource.data.status == 'ready'
+              && (activeAdmin() || activeStudent())
+              && request.resource.data.availableAt == request.time
+              && request.resource.data.claimDeadline is timestamp
+              && request.resource.data.claimDeadline >= request.time + duration.value((exists(settingsPath()) ? get(settingsPath()).data.get('reservationClaimHours', 24) : 24), 'h') - duration.value(5, 'm')
+              && request.resource.data.claimDeadline <= request.time + duration.value((exists(settingsPath()) ? get(settingsPath()).data.get('reservationClaimHours', 24) : 24), 'h') + duration.value(5, 'm')
+              && request.resource.data.linkedRequestId == null
+              && getAfter(/databases/$(database)/documents/reservation_queue_entries/$(reservationId)).data.status == 'ready')
+          || (resource.data.status == 'ready'
+              && request.resource.data.status == 'claimed'
+              && activeStudent() && resource.data.studentId == request.auth.uid
+              && request.resource.data.claimDeadline == resource.data.claimDeadline
+              && request.resource.data.linkedRequestId is string
+              && request.resource.data.claimedAt == request.time
+              && request.resource.data.claimDeadline > request.time
+              && getAfter(/databases/$(database)/documents/issue_requests/$(request.resource.data.linkedRequestId)).data.status == 'pending'
+              && getAfter(/databases/$(database)/documents/reservation_queue_entries/$(reservationId)).data.status == 'claimed')
+          || ((resource.data.status == 'waiting' || resource.data.status == 'ready')
+              && request.resource.data.status == 'cancelled'
+              && request.resource.data.cancelledAt == request.time
+              && request.resource.data.claimDeadline == null
+              && (activeAdmin() || (activeStudent() && resource.data.studentId == request.auth.uid))
+              && getAfter(/databases/$(database)/documents/reservation_queue_entries/$(reservationId)).data.status == 'cancelled')
+          || ((resource.data.status == 'ready' || resource.data.status == 'claimed')
+              && request.resource.data.status == 'expired'
+              && request.resource.data.claimDeadline == null
+              && resource.data.claimDeadline <= request.time
+              && (activeAdmin() || (activeStudent() && resource.data.studentId == request.auth.uid))
+              && (resource.data.status != 'claimed' || getAfter(/databases/$(database)/documents/issue_requests/$(resource.data.linkedRequestId)).data.status == 'expired')
+              && getAfter(/databases/$(database)/documents/reservation_queue_entries/$(reservationId)).data.status == 'expired')
+          || (resource.data.status == 'claimed'
+              && request.resource.data.status == 'cancelled'
+              && request.resource.data.cancelledAt == request.time
+              && request.resource.data.claimDeadline == null
+              && getAfter(/databases/$(database)/documents/issue_requests/$(resource.data.linkedRequestId)).data.status in ['cancelled','rejected']
+              && getAfter(/databases/$(database)/documents/reservation_queue_entries/$(reservationId)).data.status == 'cancelled')
+          )
+        && resource.data.bookId == request.resource.data.bookId
+        && resource.data.queueOrder == request.resource.data.queueOrder
+        && resource.data.reservedAt == request.resource.data.reservedAt
+        && resource.data.studentName == request.resource.data.studentName
+        && resource.data.studentEmail == request.resource.data.studentEmail
+        && resource.data.bookTitle == request.resource.data.bookTitle
+        && resource.data.bookAuthor == request.resource.data.bookAuthor
+        && resource.data.coverUrl == request.resource.data.coverUrl
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','availableAt','claimDeadline','cancelledAt','linkedRequestId','claimedAt','updatedAt']);
+      allow delete: if false;
+    }
+
+    match /reservation_queue_entries/{entryId} {
+      allow read: if activeAdmin() || activeStudent();
+      allow create: if activeStudent()
+        && request.resource.data.keys().hasAll(['reservationId','bookId','queueOrder','status','nextReservationId','createdAt','updatedAt'])
+        && request.resource.data.keys().hasOnly(['reservationId','bookId','queueOrder','status','nextReservationId','createdAt','updatedAt'])
+        && request.resource.data.reservationId == entryId
+        && request.resource.data.queueOrder is int && request.resource.data.queueOrder > 0
+        && request.resource.data.status == 'waiting'
+        && request.resource.data.nextReservationId == null
+        && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time
+        && getAfter(/databases/$(database)/documents/reservations/$(entryId)).data.status == 'waiting'
+        && getAfter(/databases/$(database)/documents/reservations/$(entryId)).data.bookId == request.resource.data.bookId
+        && getAfter(/databases/$(database)/documents/reservations/$(entryId)).data.queueOrder == request.resource.data.queueOrder;
+      allow update: if request.resource.data.reservationId == resource.data.reservationId
+        && request.resource.data.bookId == resource.data.bookId
+        && request.resource.data.queueOrder == resource.data.queueOrder
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','nextReservationId','updatedAt'])
+        && (activeAdmin() || activeStudent())
+        && ((resource.data.nextReservationId == null
+              && request.resource.data.nextReservationId is string
+              && getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.nextReservationId)).data.status == 'waiting'
+              && getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.nextReservationId)).data.queueOrder == resource.data.queueOrder + 1)
+          || (request.resource.data.nextReservationId == resource.data.nextReservationId
+              && ((resource.data.status == 'waiting' && request.resource.data.status in ['ready','cancelled','expired','skipped'])
+                || (resource.data.status == 'ready' && request.resource.data.status in ['claimed','cancelled','expired'])
+                || (resource.data.status == 'claimed' && request.resource.data.status in ['consumed','cancelled','expired']))));
+      allow delete: if false;
+    }
+
+    match /reservation_queues/{bookId} {
+      allow get: if activeAdmin() || activeStudent();
+      allow list: if activeAdmin();
+      allow create: if activeStudent()
+        && request.resource.data.keys().hasAll(['bookId','headReservationId','tailReservationId','eventReservationId','eventKind','lastOrder','waitingCount','heldCount','updatedAt'])
+        && request.resource.data.keys().hasOnly(['bookId','headReservationId','tailReservationId','eventReservationId','eventKind','lastOrder','waitingCount','heldCount','updatedAt'])
+        && request.resource.data.bookId == bookId
+        && request.resource.data.headReservationId is string
+        && request.resource.data.headReservationId == request.resource.data.tailReservationId
+        && request.resource.data.eventReservationId == request.resource.data.tailReservationId
+        && request.resource.data.eventKind == 'append'
+        && request.resource.data.lastOrder == 1 && request.resource.data.waitingCount == 1 && request.resource.data.heldCount == 0
+        && request.resource.data.updatedAt == request.time
+        && getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.tailReservationId)).data.status == 'waiting'
+        && getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.tailReservationId)).data.bookId == bookId;
+      allow update: if request.resource.data.bookId == bookId
+        && request.resource.data.keys().hasOnly(['bookId','headReservationId','tailReservationId','eventReservationId','eventKind','lastOrder','waitingCount','heldCount','updatedAt'])
+        && request.resource.data.updatedAt == request.time
+        && (activeAdmin() || activeStudent())
+        && ((request.resource.data.eventKind == 'append'
+              && request.resource.data.lastOrder == resource.data.lastOrder + 1
+              && request.resource.data.waitingCount == resource.data.waitingCount + 1
+              && request.resource.data.heldCount == resource.data.heldCount
+              && request.resource.data.eventReservationId == request.resource.data.tailReservationId
+              && (request.resource.data.headReservationId == resource.data.headReservationId
+                || (resource.data.headReservationId == null && request.resource.data.headReservationId == request.resource.data.tailReservationId))
+              && getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.tailReservationId)).data.status == 'waiting'
+              && getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.tailReservationId)).data.queueOrder == request.resource.data.lastOrder
+              && (resource.data.tailReservationId == null
+                || getAfter(/databases/$(database)/documents/reservation_queue_entries/$(resource.data.tailReservationId)).data.nextReservationId == request.resource.data.tailReservationId))
+          || (request.resource.data.eventKind == 'cancel_waiting'
+              && request.resource.data.lastOrder == resource.data.lastOrder
+              && request.resource.data.tailReservationId == resource.data.tailReservationId
+              && request.resource.data.headReservationId == resource.data.headReservationId
+              && request.resource.data.eventReservationId is string
+              && request.resource.data.waitingCount == resource.data.waitingCount - 1
+              && request.resource.data.heldCount == resource.data.heldCount
+              && getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.eventReservationId)).data.status == 'cancelled'
+              && getAfter(/databases/$(database)/documents/reservation_queue_entries/$(request.resource.data.eventReservationId)).data.status == 'cancelled')
+          || (request.resource.data.eventKind == 'allocate'
+              && request.resource.data.lastOrder == resource.data.lastOrder
+              && request.resource.data.eventReservationId == resource.data.headReservationId
+              && request.resource.data.headReservationId == get(/databases/$(database)/documents/reservation_queue_entries/$(resource.data.headReservationId)).data.nextReservationId
+              && (request.resource.data.tailReservationId == resource.data.tailReservationId
+                || (request.resource.data.tailReservationId == null && resource.data.tailReservationId == resource.data.headReservationId))
+              && request.resource.data.waitingCount == resource.data.waitingCount - 1
+              && request.resource.data.heldCount == resource.data.heldCount + 1
+              && get(/databases/$(database)/documents/reservation_queue_entries/$(resource.data.headReservationId)).data.status == 'waiting'
+              && getAfter(/databases/$(database)/documents/reservations/$(resource.data.headReservationId)).data.status == 'ready')
+          || (request.resource.data.eventKind == 'advance_skip'
+              && request.resource.data.lastOrder == resource.data.lastOrder
+              && request.resource.data.eventReservationId == resource.data.headReservationId
+              && request.resource.data.headReservationId == get(/databases/$(database)/documents/reservation_queue_entries/$(resource.data.headReservationId)).data.nextReservationId
+              && (request.resource.data.tailReservationId == resource.data.tailReservationId
+                || (request.resource.data.tailReservationId == null && resource.data.tailReservationId == resource.data.headReservationId))
+              && request.resource.data.waitingCount == resource.data.waitingCount
+              && request.resource.data.heldCount == resource.data.heldCount
+              && get(/databases/$(database)/documents/reservation_queue_entries/$(resource.data.headReservationId)).data.status != 'waiting')
+          || (request.resource.data.eventKind in ['release_hold','consume_hold']
+              && request.resource.data.lastOrder == resource.data.lastOrder
+              && request.resource.data.tailReservationId == resource.data.tailReservationId
+              && request.resource.data.headReservationId == resource.data.headReservationId
+              && request.resource.data.eventReservationId is string
+              && request.resource.data.waitingCount == resource.data.waitingCount
+              && request.resource.data.heldCount == resource.data.heldCount - 1
+              && ((request.resource.data.eventKind == 'release_hold'
+                    && getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.eventReservationId)).data.status in ['cancelled','expired'])
+                || (request.resource.data.eventKind == 'consume_hold'
+                    && getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.eventReservationId)).data.status == 'claimed'))));
+      allow delete: if false;
+    }
+
+    match /reservation_locks/{lockId} {
+      allow get: if activeAdmin() || (activeStudent()
+        && ((!exists(/databases/$(database)/documents/reservation_locks/$(lockId))
+              && lockId.matches('^' + request.auth.uid + '__.*$'))
+          || (exists(/databases/$(database)/documents/reservation_locks/$(lockId))
+              && resource.data.studentId == request.auth.uid)));
+      allow list: if activeAdmin();
+      allow create: if activeStudent()
+        && lockId == request.auth.uid + '__' + request.resource.data.bookId
+        && request.resource.data.keys().hasAll(['studentId','bookId','reservationId','status','createdAt','updatedAt'])
+        && request.resource.data.keys().hasOnly(['studentId','bookId','reservationId','requestId','status','createdAt','updatedAt'])
+        && request.resource.data.studentId == request.auth.uid
+        && request.resource.data.status == 'active'
+        && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time
+        && getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.reservationId)).data.status == 'waiting';
+      allow update: if activeStudent()
+        && resource.data.studentId == request.auth.uid
+        && request.resource.data.studentId == resource.data.studentId
+        && request.resource.data.bookId == resource.data.bookId
+        && request.resource.data.reservationId == resource.data.reservationId
+        && request.resource.data.status == 'claimed'
+        && request.resource.data.requestId is string
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && getAfter(/databases/$(database)/documents/reservations/$(resource.data.reservationId)).data.status == 'claimed'
+        && getAfter(/databases/$(database)/documents/issue_requests/$(request.resource.data.requestId)).data.status == 'pending';
+      allow delete: if ((activeStudent() && resource.data.studentId == request.auth.uid
+            && getAfter(/databases/$(database)/documents/reservations/$(resource.data.reservationId)).data.status in ['cancelled','expired','claimed'])
+          || (activeAdmin() && getAfter(/databases/$(database)/documents/reservations/$(resource.data.reservationId)).data.status in ['cancelled','expired','claimed']));
+    }
+
+    match /reservation_accounts/{studentId} {
+      allow get: if activeAdmin() || (activeStudent() && request.auth.uid == studentId);
+      allow list: if activeAdmin();
+      allow create: if activeStudent() && request.auth.uid == studentId
+        && request.resource.data.keys().hasAll(['studentId','activeReservations','lastReservationId','updatedAt'])
+        && request.resource.data.keys().hasOnly(['studentId','activeReservations','lastReservationId','updatedAt'])
+        && request.resource.data.studentId == studentId
+        && request.resource.data.activeReservations == 1
+        && request.resource.data.lastReservationId is string
+        && request.resource.data.updatedAt == request.time
+        && getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.lastReservationId)).data.status == 'waiting'
+        && request.resource.data.activeReservations <= (exists(settingsPath()) ? get(settingsPath()).data.get('maxActiveReservations', 3) : 3);
+      allow update: if activeStudent() && request.auth.uid == studentId
+        && request.resource.data.studentId == studentId
+        && request.resource.data.activeReservations is int
+        && request.resource.data.activeReservations >= 0 && request.resource.data.activeReservations <= 10
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['activeReservations','lastReservationId','updatedAt'])
+        && ((request.resource.data.activeReservations == resource.data.activeReservations + 1
+              && request.resource.data.lastReservationId is string
+              && getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.lastReservationId)).data.status == 'waiting'
+              && request.resource.data.activeReservations <= (exists(settingsPath()) ? get(settingsPath()).data.get('maxActiveReservations', 3) : 3))
+          || (request.resource.data.activeReservations == resource.data.activeReservations - 1
+              && request.resource.data.lastReservationId is string
+              && (getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.lastReservationId)).data.status in ['cancelled','expired']
+                || getAfter(/databases/$(database)/documents/issue_requests/$(get(/databases/$(database)/documents/reservations/$(request.resource.data.lastReservationId)).data.linkedRequestId)).data.status == 'approved')));
+      allow update: if activeAdmin()
+        && request.resource.data.studentId == studentId
+        && request.resource.data.activeReservations == resource.data.activeReservations - 1
+        && request.resource.data.activeReservations >= 0
+        && request.resource.data.lastReservationId is string
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['activeReservations','lastReservationId','updatedAt'])
+        && (getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.lastReservationId)).data.status in ['cancelled','expired']
+          || getAfter(/databases/$(database)/documents/issue_requests/$(get(/databases/$(database)/documents/reservations/$(request.resource.data.lastReservationId)).data.linkedRequestId)).data.status in ['approved','rejected','cancelled','expired']);
+      allow delete: if false;
+    }
+
+    match /notifications/{notificationId} {
+      allow get, list: if activeAdmin() || (activeStudent() && resource.data.studentId == request.auth.uid);
+      allow create: if request.resource.data.keys().hasAll(['id','studentId','type','title','body','isRead','createdAt','eventId'])
+        && request.resource.data.keys().hasOnly(['id','studentId','type','title','body','isRead','createdAt','eventId'])
+        && request.resource.data.id == notificationId
+        && request.resource.data.studentId is string
+        && request.resource.data.isRead == false
+        && request.resource.data.createdAt == request.time
+        && ((request.resource.data.type == 'fine_assessed'
+              && activeAdmin()
+              && notificationId == 'fine_' + request.resource.data.eventId + '_assessed'
+              && get(/databases/$(database)/documents/fines/$(request.resource.data.eventId)).data.status == 'unpaid'
+              && get(/databases/$(database)/documents/fines/$(request.resource.data.eventId)).data.studentId == request.resource.data.studentId)
+          || (request.resource.data.type == 'fine_paid'
+              && activeAdmin()
+              && notificationId == 'fine_' + request.resource.data.eventId + '_paid'
+              && get(/databases/$(database)/documents/fines/$(request.resource.data.eventId)).data.status == 'unpaid'
+              && getAfter(/databases/$(database)/documents/fines/$(request.resource.data.eventId)).data.status == 'paid'
+              && getAfter(/databases/$(database)/documents/fines/$(request.resource.data.eventId)).data.studentId == request.resource.data.studentId)
+          || (request.resource.data.type == 'reservation_ready'
+              && notificationId == 'reservation_' + request.resource.data.eventId + '_ready'
+              && getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.eventId)).data.status == 'ready'
+              && getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.eventId)).data.studentId == request.resource.data.studentId)
+          || (request.resource.data.type == 'reservation_expired'
+              && notificationId == 'reservation_' + request.resource.data.eventId + '_expired'
+              && get(/databases/$(database)/documents/reservations/$(request.resource.data.eventId)).data.status in ['ready','claimed']
+              && getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.eventId)).data.status == 'expired'
+              && getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.eventId)).data.studentId == request.resource.data.studentId)
+          || (request.resource.data.type in ['extension_approved','extension_rejected']
+              && notificationId == request.resource.data.eventId + '_' + request.resource.data.type
+              && get(/databases/$(database)/documents/extension_requests/$(request.resource.data.eventId)).data.status == 'pending'
+              && getAfter(/databases/$(database)/documents/extension_requests/$(request.resource.data.eventId)).data.status == (request.resource.data.type == 'extension_approved' ? 'approved' : 'rejected')
+              && getAfter(/databases/$(database)/documents/extension_requests/$(request.resource.data.eventId)).data.studentId == request.resource.data.studentId)
+          || (request.resource.data.type in ['borrowing_approved','borrowing_rejected']
+              && notificationId == request.resource.data.eventId + '_' + request.resource.data.type
+              && get(/databases/$(database)/documents/issue_requests/$(request.resource.data.eventId)).data.status == 'pending'
+              && getAfter(/databases/$(database)/documents/issue_requests/$(request.resource.data.eventId)).data.status == (request.resource.data.type == 'borrowing_approved' ? 'approved' : 'rejected')
+              && getAfter(/databases/$(database)/documents/issue_requests/$(request.resource.data.eventId)).data.studentId == request.resource.data.studentId)
+          || (request.resource.data.type in ['due_soon','due_today','overdue']
+              && activeStudent() && request.resource.data.studentId == request.auth.uid
+              && notificationId == 'loan_' + request.resource.data.eventId + '_' + request.resource.data.type
+              && get(/databases/$(database)/documents/issued_books/$(request.resource.data.eventId)).data.status == 'active'
+              && get(/databases/$(database)/documents/issued_books/$(request.resource.data.eventId)).data.studentId == request.auth.uid
+              && ((request.resource.data.type == 'due_soon'
+                    && get(/databases/$(database)/documents/issued_books/$(request.resource.data.eventId)).data.dueAt > request.time + duration.value(1, 'd')
+                    && get(/databases/$(database)/documents/issued_books/$(request.resource.data.eventId)).data.dueAt <= request.time + duration.value(3, 'd'))
+                || (request.resource.data.type == 'due_today'
+                    && get(/databases/$(database)/documents/issued_books/$(request.resource.data.eventId)).data.dueAt > request.time
+                    && get(/databases/$(database)/documents/issued_books/$(request.resource.data.eventId)).data.dueAt <= request.time + duration.value(1, 'd'))
+                || (request.resource.data.type == 'overdue'
+                    && get(/databases/$(database)/documents/issued_books/$(request.resource.data.eventId)).data.dueAt <= request.time)))
+          );
+      allow update: if activeStudent() && resource.data.studentId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead'])
+        && request.resource.data.isRead == true;
+      allow delete: if false;
+    }
+
+    function ownsBorrowLockRead(lockId) {
+      let path = /databases/$(database)/documents/borrow_locks/$(lockId);
+      let existsLock = exists(path);
+      return activeStudent()
+        && ((!existsLock && lockId.matches('^' + request.auth.uid + '__.*$'))
+          || (existsLock && resource.data.studentId == request.auth.uid
+            && lockId == resource.data.studentId + '__' + resource.data.bookId));
+    }
+
+    match /borrow_locks/{lockId} {
+      allow get: if activeAdmin() || ownsBorrowLockRead(lockId);
+      allow list: if activeAdmin();
+      allow create: if activeStudent()
+        && lockId == request.auth.uid + '__' + request.resource.data.bookId
+        && request.resource.data.keys().hasAll(['studentId','bookId','requestId','status','createdAt','updatedAt'])
+        && request.resource.data.keys().hasOnly(['studentId','bookId','requestId','status','createdAt','updatedAt','reservationId'])
+        && request.resource.data.studentId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && ((request.resource.data.get('reservationId', null) == null && !('reservationId' in request.resource.data))
+          || (request.resource.data.get('reservationId', null) is string
+            && getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.reservationId)).data.status == 'claimed'))
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && pendingRequestAfterMatches(request.resource.data.requestId, request.auth.uid, request.resource.data.bookId);
+      allow update: if resource.data.status == 'pending'
+        && request.resource.data.keys().hasAll(['studentId','bookId','requestId','loanId','status','createdAt','updatedAt'])
+        && request.resource.data.keys().hasOnly(['studentId','bookId','requestId','loanId','status','createdAt','updatedAt','reservationId'])
+        && request.resource.data.studentId == resource.data.studentId
+        && request.resource.data.bookId == resource.data.bookId
+        && request.resource.data.requestId == resource.data.requestId
+        && request.resource.data.get('reservationId', null) == resource.data.get('reservationId', null)
+        && request.resource.data.loanId == resource.data.requestId
+        && request.resource.data.status == 'active'
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && newLoanAfterMatches(request.resource.data.loanId, resource.data.studentId, resource.data.bookId);
+      allow delete: if ((activeStudent() && resource.data.studentId == request.auth.uid)
+          || activeAdmin())
+          && resource.data.status == 'pending'
+          && requestAfterHasStatus(resource.data.requestId, 'cancelled', resource.data.studentId, resource.data.bookId)
+        || ((resource.data.status == 'pending'
+              && (requestAfterHasStatus(resource.data.requestId, 'rejected', resource.data.studentId, resource.data.bookId)
+                || requestAfterHasStatus(resource.data.requestId, 'expired', resource.data.studentId, resource.data.bookId)))
+            || (resource.data.status == 'active'
+              && loanReturnAfterMatches(resource.data.loanId, resource.data.studentId, resource.data.bookId)));
+    }
+
+    match /fines/{fineId} {
+      allow get, list: if activeAdmin() || (activeStudent() && resource.data.studentId == request.auth.uid);
+      allow create: if validFineCreate(request.resource.data, fineId);
+      allow update: if validFinePayment(request.resource.data, resource.data, fineId);
+      allow delete: if false;
+    }
+
+    match /loan_accounts/{studentId} {
+      allow get: if activeAdmin() || (activeStudent() && request.auth.uid == studentId);
+      allow list: if activeAdmin();
+      allow create: if request.resource.data.keys().hasAll(['studentId','activeLoans','lastLoanId','updatedAt'])
+        && request.resource.data.keys().hasOnly(['studentId','activeLoans','lastLoanId','updatedAt'])
+        && request.resource.data.studentId == studentId
+        && request.resource.data.activeLoans == 1
+        && request.resource.data.lastLoanId is string
+        && request.resource.data.updatedAt == request.time
+        && requestTransitionForNewLoan(request.resource.data.lastLoanId, studentId);
+      allow update: if request.resource.data.keys().hasAll(['studentId','activeLoans','lastLoanId','updatedAt'])
+        && request.resource.data.keys().hasOnly(['studentId','activeLoans','lastLoanId','updatedAt'])
+        && request.resource.data.studentId == studentId
+        && request.resource.data.activeLoans is int
+        && request.resource.data.activeLoans >= 0 && request.resource.data.activeLoans <= 20
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['activeLoans','lastLoanId','updatedAt'])
+        && ((request.resource.data.activeLoans == resource.data.activeLoans + 1
+              && request.resource.data.lastLoanId is string
+              && requestTransitionForNewLoan(request.resource.data.lastLoanId, studentId))
+          || (request.resource.data.activeLoans == resource.data.activeLoans - 1
+              && request.resource.data.activeLoans >= 0
+              && request.resource.data.lastLoanId is string
+              && get(/databases/$(database)/documents/issued_books/$(request.resource.data.lastLoanId)).data.status == 'active'
+              && get(/databases/$(database)/documents/issued_books/$(request.resource.data.lastLoanId)).data.studentId == studentId
+              && getAfter(/databases/$(database)/documents/issued_books/$(request.resource.data.lastLoanId)).data.status == 'returned'));
+      allow delete: if false;
+    }
+
+    match /settings/{settingId} {
+      allow get, list: if (activeAdmin()) || (signedIn() && settingId == 'library');
+      allow create, update: if activeAdmin() && settingId == 'library' && validSettings(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

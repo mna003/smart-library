@@ -1,0 +1,1473 @@
+{
+  "version": 1,
+  "covers": {
+    "https://covers.openlibrary.org/b/id/15628844-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:44:32Z"
+    },
+    "https://covers.openlibrary.org/b/id/15126503-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:45:22Z"
+    },
+    "https://covers.openlibrary.org/b/id/8434671-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:45:26Z"
+    },
+    "https://covers.openlibrary.org/b/id/8537535-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:45:30Z"
+    },
+    "https://covers.openlibrary.org/b/id/15136784-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:45:34Z"
+    },
+    "https://covers.openlibrary.org/b/id/8085500-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:45:39Z"
+    },
+    "https://covers.openlibrary.org/b/id/15213510-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:45:43Z"
+    },
+    "https://covers.openlibrary.org/b/id/11627040-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:45:48Z"
+    },
+    "https://covers.openlibrary.org/b/id/14428836-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:45:52Z"
+    },
+    "https://covers.openlibrary.org/b/id/13204665-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:45:56Z"
+    },
+    "https://covers.openlibrary.org/b/id/63661-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:45:58Z"
+    },
+    "https://covers.openlibrary.org/b/id/11702286-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:46:03Z"
+    },
+    "https://covers.openlibrary.org/b/id/62934-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:46:05Z"
+    },
+    "https://covers.openlibrary.org/b/id/15126913-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:46:09Z"
+    },
+    "https://covers.openlibrary.org/b/id/1259144-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:46:11Z"
+    },
+    "https://covers.openlibrary.org/b/id/13290496-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:46:16Z"
+    },
+    "https://covers.openlibrary.org/b/id/14380640-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:46:20Z"
+    },
+    "https://covers.openlibrary.org/b/id/9372219-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:46:24Z"
+    },
+    "https://covers.openlibrary.org/b/id/14433262-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:46:28Z"
+    },
+    "https://covers.openlibrary.org/b/id/15162452-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:46:32Z"
+    },
+    "https://covers.openlibrary.org/b/id/303865-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:46:35Z"
+    },
+    "https://covers.openlibrary.org/b/id/4943554-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:46:37Z"
+    },
+    "https://covers.openlibrary.org/b/id/10453053-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:46:42Z"
+    },
+    "https://covers.openlibrary.org/b/id/6679139-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:46:44Z"
+    },
+    "https://covers.openlibrary.org/b/id/15100921-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:46:48Z"
+    },
+    "https://covers.openlibrary.org/b/id/12884294-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:46:52Z"
+    },
+    "https://covers.openlibrary.org/b/id/4606455-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:46:54Z"
+    },
+    "https://covers.openlibrary.org/b/id/15217405-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:46:58Z"
+    },
+    "https://covers.openlibrary.org/b/id/939817-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:47:00Z"
+    },
+    "https://covers.openlibrary.org/b/id/134641-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:47:02Z"
+    },
+    "https://covers.openlibrary.org/b/id/8696321-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:47:07Z"
+    },
+    "https://covers.openlibrary.org/b/id/15184100-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:47:11Z"
+    },
+    "https://covers.openlibrary.org/b/id/12179307-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:47:16Z"
+    },
+    "https://covers.openlibrary.org/b/id/12806065-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:47:20Z"
+    },
+    "https://covers.openlibrary.org/b/id/3815063-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:47:23Z"
+    },
+    "https://covers.openlibrary.org/b/id/10743986-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:47:27Z"
+    },
+    "https://covers.openlibrary.org/b/id/15367404-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:47:31Z"
+    },
+    "https://covers.openlibrary.org/b/id/14158324-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:47:36Z"
+    },
+    "https://covers.openlibrary.org/b/id/15124364-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:47:40Z"
+    },
+    "https://covers.openlibrary.org/b/id/15277299-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:47:45Z"
+    },
+    "https://covers.openlibrary.org/b/id/12648559-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:47:49Z"
+    },
+    "https://covers.openlibrary.org/b/id/14751355-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:47:55Z"
+    },
+    "https://covers.openlibrary.org/b/id/15217303-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:48:03Z"
+    },
+    "https://covers.openlibrary.org/b/id/15328413-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:48:08Z"
+    },
+    "https://covers.openlibrary.org/b/id/15268029-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:48:13Z"
+    },
+    "https://covers.openlibrary.org/b/id/14635758-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:48:17Z"
+    },
+    "https://covers.openlibrary.org/b/id/15169563-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:48:22Z"
+    },
+    "https://covers.openlibrary.org/b/id/15277502-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:48:26Z"
+    },
+    "https://covers.openlibrary.org/b/id/15332241-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:48:30Z"
+    },
+    "https://covers.openlibrary.org/b/id/15268526-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:48:35Z"
+    },
+    "https://covers.openlibrary.org/b/id/14846382-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:48:40Z"
+    },
+    "https://covers.openlibrary.org/b/id/14899799-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:48:44Z"
+    },
+    "https://covers.openlibrary.org/b/id/15266215-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:48:49Z"
+    },
+    "https://covers.openlibrary.org/b/id/14750745-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:48:53Z"
+    },
+    "https://covers.openlibrary.org/b/id/15172466-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:48:58Z"
+    },
+    "https://covers.openlibrary.org/b/id/15415957-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:49:02Z"
+    },
+    "https://covers.openlibrary.org/b/id/6648910-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:49:05Z"
+    },
+    "https://covers.openlibrary.org/b/id/7268483-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:49:07Z"
+    },
+    "https://covers.openlibrary.org/b/id/10324446-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:49:11Z"
+    },
+    "https://covers.openlibrary.org/b/id/1107839-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:49:14Z"
+    },
+    "https://covers.openlibrary.org/b/id/10647534-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:49:18Z"
+    },
+    "https://covers.openlibrary.org/b/id/13179336-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:49:22Z"
+    },
+    "https://covers.openlibrary.org/b/id/11728693-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:49:26Z"
+    },
+    "https://covers.openlibrary.org/b/id/4642119-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:49:28Z"
+    },
+    "https://covers.openlibrary.org/b/id/6561465-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:49:31Z"
+    },
+    "https://covers.openlibrary.org/b/id/14829099-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:49:35Z"
+    },
+    "https://covers.openlibrary.org/b/id/15053424-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:49:40Z"
+    },
+    "https://covers.openlibrary.org/b/id/15218825-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:49:45Z"
+    },
+    "https://covers.openlibrary.org/b/id/14635760-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:49:50Z"
+    },
+    "https://covers.openlibrary.org/b/id/15214565-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:49:54Z"
+    },
+    "https://covers.openlibrary.org/b/id/12571825-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:49:59Z"
+    },
+    "https://covers.openlibrary.org/b/id/15216613-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:50:04Z"
+    },
+    "https://covers.openlibrary.org/b/id/15197201-M.jpg?default=false": {
+      "status": "valid",
+      "checkedAt": "2026-12-12T16:50:08Z"
+    }
+  },
+  "recovery": {
+    "seed_cs_03_computer_networking_a_top_down_approach": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:43:30Z"
+    },
+    "seed_cs_05_introduction_to_algorithms": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:43:32Z"
+    },
+    "seed_cs_07_artificial_intelligence_a_modern_approach": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:43:32Z"
+    },
+    "seed_cs_08_database_system_concepts": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:43:37Z"
+    },
+    "seed_cs_09_structure_and_interpretation_of_computer_p": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:43:42Z"
+    },
+    "seed_eng_06_shigley_s_mechanical_engineering_design": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:43:42Z"
+    },
+    "seed_eng_07_materials_science_and_engineering_an_intro": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:43:47Z"
+    },
+    "seed_eng_12_reinforced_concrete_mechanics_and_design": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:43:52Z"
+    },
+    "seed_eng_15_fundamentals_of_thermodynamics": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:43:52Z"
+    },
+    "seed_math_08_differential_equations_and_boundary_value_": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:43:52Z"
+    },
+    "seed_phy_03_introduction_to_electrodynamics": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:43:57Z"
+    },
+    "seed_phy_05_quantum_mechanics_concepts_and_application": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:44:03Z"
+    },
+    "seed_phy_07_introduction_to_quantum_mechanics": {
+      "status": "candidate",
+      "candidates": [
+        {
+          "title": "Introduction to Quantum Mechanics",
+          "author": "David J. Griffiths and Darrell F. Schroeter",
+          "isbn": "9789332535015",
+          "openLibraryWorkId": "OL44148831W",
+          "openLibraryEditionId": "OL60371355M",
+          "coverId": 15628844,
+          "coverUrl": "https://covers.openlibrary.org/b/id/15628844-M.jpg?default=false",
+          "evidence": "catalog ISBN matched the returned edition and linked work"
+        }
+      ],
+      "checkedAt": "2026-12-12T16:44:32Z"
+    },
+    "seed_phy_09_the_feynman_lectures_on_physics": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:44:34Z"
+    },
+    "seed_bus_05_operations_management": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:44:36Z"
+    },
+    "seed_bus_08_business_communication_process_and_product": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:44:36Z"
+    },
+    "seed_lit_07_things_fall_apart": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:44:41Z"
+    },
+    "seed_lit_09_the_handmaid_s_tale": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:44:41Z"
+    },
+    "seed_lit_18_the_namesake": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:44:43Z"
+    },
+    "seed_lit_20_harry_potter_and_the_philosopher_s_stone": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:44:43Z"
+    },
+    "seed_isl_01_the_sealed_nectar": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:44:45Z"
+    },
+    "seed_isl_03_the_study_quran": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:44:45Z"
+    },
+    "seed_isl_04_muhammad_his_life_based_on_the_earliest_so": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:44:45Z"
+    },
+    "seed_isl_05_islam_a_short_history": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:44:45Z"
+    },
+    "seed_chem_01_chemistry_the_central_science": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:44:48Z"
+    },
+    "seed_bio_04_human_physiology_an_integrated_approach": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:44:53Z"
+    },
+    "seed_gk_03_sapiens_a_brief_history_of_humankind": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:44:53Z"
+    },
+    "seed_gk_05_man_s_search_for_meaning": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T16:44:53Z"
+    }
+  },
+  "lookups": {
+    "51590ba4442cb25adde77657d6f7380aeddd13ff945ea93808f24f9a0dd4577c": {
+      "query": {
+        "title": "Computer Networking: A Top-Down Approach",
+        "author": "James Kurose and Keith Ross"
+      },
+      "candidates": [],
+      "status": "not_found"
+    },
+    "e38954c16af7494a9cb9155258b8a59aed099454f9e0e8858eeb05015bbb2e58": {
+      "query": {
+        "title": "Introduction to Algorithms",
+        "author": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein"
+      },
+      "candidates": [
+        {
+          "title": "Introduction to Algorithms",
+          "author": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Cliﬀord Stein. Introduction to Algorithms. MIT Press, 4th edition, 2022.",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2022,
+          "openLibraryWorkId": "OL44032030W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": null,
+          "coverUrl": null,
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        }
+      ],
+      "status": "incomplete"
+    },
+    "31499f61f1e7434b4501a8effb0b07e1fc2c5da67e668ca2052cb91bfcb855b0": {
+      "query": {
+        "title": "Artificial Intelligence: A Modern Approach",
+        "author": "Stuart Russell and Peter Norvig"
+      },
+      "candidates": [],
+      "status": "not_found"
+    },
+    "803fd2a007674da164b6f65543c0c198f036ec5897c177cabfef13a624439a20": {
+      "query": {
+        "title": "Database System Concepts",
+        "author": "Abraham Silberschatz, Henry F. Korth, and S. Sudarshan"
+      },
+      "candidates": [],
+      "status": "not_found"
+    },
+    "588368b89434cf9dbdf6bfb78dd3dd1a0b09f0fb09e351d0394bcfea04a8d08b": {
+      "query": {
+        "title": "Structure and Interpretation of Computer Programs",
+        "author": "Harold Abelson and Gerald Jay Sussman"
+      },
+      "candidates": [],
+      "status": "not_found"
+    },
+    "b0db038fe8bc6121b2b898377e603449dcbb0b69d07210b2e916fcf7d5e2fb64": {
+      "query": {
+        "title": "Shigley’s Mechanical Engineering Design",
+        "author": "Richard G. Budynas and J. Keith Nisbett"
+      },
+      "candidates": [],
+      "status": "not_found"
+    },
+    "34d5305f27894a0af1146c647ebdf6fc6133e7be228105e49d8c112432b61a9e": {
+      "query": {
+        "title": "Materials Science and Engineering: An Introduction",
+        "author": "William D. Callister Jr. and David G. Rethwisch"
+      },
+      "candidates": [],
+      "status": "not_found"
+    },
+    "a0d1de5370c4bd4c62531cdc7e2fd3ff798b7a2014423c7355653caf7dae702a": {
+      "query": {
+        "title": "Reinforced Concrete: Mechanics and Design",
+        "author": "James K. Wight and James G. MacGregor"
+      },
+      "candidates": [],
+      "status": "not_found"
+    },
+    "f304065ff58fc0b3000d2fb0fd5008159bbca3ffb728d3ed0d47adb6b4fd3fdf": {
+      "query": {
+        "title": "Fundamentals of Thermodynamics",
+        "author": "Michael J. Moran, Howard N. Shapiro, Daisie D. Boettner, and Margaret B. Bailey"
+      },
+      "candidates": [],
+      "status": "not_found"
+    },
+    "64d241fc02b3e6f075ac8cdd25d8c9764a56c704d0e7e8f984419e57e85a5514": {
+      "query": {
+        "title": "Differential Equations and Boundary Value Problems",
+        "author": "Dennis G. Zill and Michael R. Cullen"
+      },
+      "candidates": [],
+      "status": "not_found"
+    },
+    "90834a5a0eeb08b3747ee2cf0ff45df8f0bde32eeec69d2edb9d6291580a8688": {
+      "query": {
+        "title": "Introduction to Electrodynamics",
+        "author": "David J. Griffiths"
+      },
+      "candidates": [
+        {
+          "title": "Introduction to electrodynamics",
+          "author": "David Jeffrey Griffiths",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 1981,
+          "openLibraryWorkId": "OL1999763W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 92086,
+          "coverUrl": "https://covers.openlibrary.org/b/id/92086-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Introduction to Electrodynamics",
+          "author": "David J. Griffiths",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2023,
+          "openLibraryWorkId": "OL38012393W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": null,
+          "coverUrl": null,
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        }
+      ],
+      "status": "incomplete"
+    },
+    "dc995b05aca7f9c6e3299a32b41dd5376bfb7732cf7e87d0bbe724f8e586811e": {
+      "query": {
+        "title": "Quantum Mechanics: Concepts and Applications",
+        "author": "Nouredine Zettili"
+      },
+      "candidates": [
+        {
+          "title": "Quantum Mechanics - Concepts and Applications",
+          "author": "Nouredine Zettili",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2020,
+          "openLibraryWorkId": "OL30604939W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": null,
+          "coverUrl": null,
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        }
+      ],
+      "status": "incomplete"
+    },
+    "28bd482313f2f03a714a8b43dee90f7e26c998fcfd33f99ac4cc352c115f09e6": {
+      "query": {
+        "title": "Introduction to Quantum Mechanics",
+        "author": "David J. Griffiths and Darrell F. Schroeter"
+      },
+      "candidates": [],
+      "status": "not_found"
+    },
+    "0d4a155c72cdc0c2fdd5caa8d20deaf0cfb2b3e2378aad476be74a82a024754f": {
+      "query": {
+        "title": "The Feynman Lectures on Physics",
+        "author": "Richard P. Feynman, Robert B. Leighton, and Matthew Sands"
+      },
+      "candidates": [],
+      "status": "not_found"
+    },
+    "9e2dc0b9ce37dac5d392dcc4a69358995b5abe70644b606d1c49404ad69b777f": {
+      "query": {
+        "title": "Operations Management",
+        "author": "Jay Heizer, Barry Render, and Chuck Munson"
+      },
+      "candidates": [
+        {
+          "title": "Operation management ",
+          "author": "Jay heizer,barry render and chuck munson ",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2016,
+          "openLibraryWorkId": "OL43087338W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": null,
+          "coverUrl": null,
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        }
+      ],
+      "status": "incomplete"
+    },
+    "3701f7cfa862ebf55d57f8be092acb3a68eaf5583c1edd40332edc0e67120c76": {
+      "query": {
+        "title": "Business Communication: Process and Product",
+        "author": "Mary Ellen Guffey and Dana Loewy"
+      },
+      "candidates": [],
+      "status": "not_found"
+    },
+    "196d1f3cd7062bf9e7f4e494c2434011c1a683611a9f4092615907077ab5b29e": {
+      "query": {
+        "title": "Things Fall Apart",
+        "author": "Chinua Achebe"
+      },
+      "candidates": [
+        {
+          "title": "Things Fall Apart",
+          "author": "Chinua Achebe",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 1958,
+          "openLibraryWorkId": "OL891786W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 12816943,
+          "coverUrl": "https://covers.openlibrary.org/b/id/12816943-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "The African Trilogy (Things Fall Apart / No Longer at Ease / Arrow of God)",
+          "author": "Chinua Achebe",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 1988,
+          "openLibraryWorkId": "OL891766W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 12707788,
+          "coverUrl": "https://covers.openlibrary.org/b/id/12707788-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Things Fall Apart",
+          "author": "Chinua Achebe, Peter Francis James",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 1994,
+          "openLibraryWorkId": "OL39118579W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": null,
+          "coverUrl": null,
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Things Fall Apart with Connections",
+          "author": "Chinua Achebe, William Butler Yeats, Sonia Sanchez, Patrick H. Samway, Seattle Chief, Jomo Kenyatta, Uche Okeke, Saidi, William.",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 1995,
+          "openLibraryWorkId": "OL17810295W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 9267002,
+          "coverUrl": "https://covers.openlibrary.org/b/id/9267002-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Things Fall Apart with related readings",
+          "author": "Chinua Achebe",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2002,
+          "openLibraryWorkId": "OL20643934W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 12645678,
+          "coverUrl": "https://covers.openlibrary.org/b/id/12645678-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Things Fall Apart by Steiner, Rudolf, Achebe, Chinua  Paperback",
+          "author": "Rudolf Steiner, Chinua Achebe",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 1959,
+          "openLibraryWorkId": "OL28955678W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 14581437,
+          "coverUrl": "https://covers.openlibrary.org/b/id/14581437-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Things Fall Apart and Related Readings",
+          "author": "Chinua Achebe, William Butler Yeats, Catherine Obianuju Acholonu, Leopold Sedar Senghor, George Orwell, Simon J. Ortiz, Stephanie Vaughn, Mark Strand",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 1997,
+          "openLibraryWorkId": "OL22875618W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 12615435,
+          "coverUrl": "https://covers.openlibrary.org/b/id/12615435-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Things Fall Apart - Activity Pack",
+          "author": "Chinua Achebe",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2005,
+          "openLibraryWorkId": "OL24226690W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 10689804,
+          "coverUrl": "https://covers.openlibrary.org/b/id/10689804-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Things Fall Apart Study Guide",
+          "author": "Chinua Achebe",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2003,
+          "openLibraryWorkId": "OL37903269W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": null,
+          "coverUrl": null,
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Things Fall Apart",
+          "author": "Sandra Widner, Chinua Achebe",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2000,
+          "openLibraryWorkId": "OL20643933W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": null,
+          "coverUrl": null,
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Things Fall Apart",
+          "author": "Chinua Achebe",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 1959,
+          "openLibraryWorkId": "OL46790074W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 15380735,
+          "coverUrl": "https://covers.openlibrary.org/b/id/15380735-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "things fall apart",
+          "author": "chinua achebe",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 1959,
+          "openLibraryWorkId": "OL46714671W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 15322606,
+          "coverUrl": "https://covers.openlibrary.org/b/id/15322606-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        }
+      ],
+      "status": "incomplete"
+    },
+    "908935efc0e5ae07ef930355305a64bc978543e35a52ad856eaa7f0dd9b41726": {
+      "query": {
+        "title": "The Handmaid’s Tale",
+        "author": "Margaret Atwood"
+      },
+      "candidates": [
+        {
+          "title": "The Handmaid's Tale",
+          "author": "Margaret Atwood",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 1985,
+          "openLibraryWorkId": "OL675783W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 8231851,
+          "coverUrl": "https://covers.openlibrary.org/b/id/8231851-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Surfacing ; Life before man ; The Handmaid's tale",
+          "author": "Margaret Atwood",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 1990,
+          "openLibraryWorkId": "OL29260976W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": null,
+          "coverUrl": null,
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        }
+      ],
+      "status": "incomplete"
+    },
+    "d9de53ad00a98708f5e69958af5360c5961abfd9025b34ada1df07a36bf9931e": {
+      "query": {
+        "title": "The Namesake",
+        "author": "Jhumpa Lahiri"
+      },
+      "candidates": [
+        {
+          "title": "The Namesake",
+          "author": "Jhumpa Lahiri",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2004,
+          "openLibraryWorkId": "OL37520919W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": null,
+          "coverUrl": null,
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Interpreter of Maladies/The Namesake",
+          "author": "Jhumpa Lahiri",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2010,
+          "openLibraryWorkId": "OL15407409W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 6628164,
+          "coverUrl": "https://covers.openlibrary.org/b/id/6628164-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "The Namesake",
+          "author": "Jhumpa Lahiri",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2003,
+          "openLibraryWorkId": "OL43348002W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": null,
+          "coverUrl": null,
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        }
+      ],
+      "status": "incomplete"
+    },
+    "f4f850886527cc05f820de4e31fbc7dd47af00856b75c85aebb555c65499eb12": {
+      "query": {
+        "title": "Harry Potter and the Philosopher’s Stone",
+        "author": "J. K. Rowling"
+      },
+      "candidates": [
+        {
+          "title": "Harry Potter and the Philosopher's Stone",
+          "author": "J. K. Rowling",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 1997,
+          "openLibraryWorkId": "OL82563W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 15155833,
+          "coverUrl": "https://covers.openlibrary.org/b/id/15155833-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Harry Potter and the Philosopher's Stone [1/2]",
+          "author": "J. K. Rowling",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 1999,
+          "openLibraryWorkId": "OL16817116W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 7278006,
+          "coverUrl": "https://covers.openlibrary.org/b/id/7278006-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Harry Potter and the Philosopher's Stone 3-D Movie Book",
+          "author": "J. K. Rowling",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2001,
+          "openLibraryWorkId": "OL20662064W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 8267747,
+          "coverUrl": "https://covers.openlibrary.org/b/id/8267747-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Harry Potter and the Cursed Child, Parts 1 & 2 and Harry Potter and the Philosopher's Stone 2 Books Bundle Collection",
+          "author": "J. K. Rowling, Jack Thorne, John Tiffany",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2016,
+          "openLibraryWorkId": "OL24779727W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 11535975,
+          "coverUrl": "https://covers.openlibrary.org/b/id/11535975-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Harry Potter and the Philosopher's Stone [2/2]",
+          "author": "J. K. Rowling",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2020,
+          "openLibraryWorkId": "OL17937118W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": null,
+          "coverUrl": null,
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Harry Potter and the Half-Blood Prince / The Order Of The Pheonix / Chamber of Secrets / The Philosopher's Stone / The Goblet Of Fire /The Prisoner of Azkaban",
+          "author": "J. K. Rowling",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2021,
+          "openLibraryWorkId": "OL34322179W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 13290169,
+          "coverUrl": "https://covers.openlibrary.org/b/id/13290169-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Harry Potter and the Philosopher's Stone",
+          "author": "J. K. Rowling",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2001,
+          "openLibraryWorkId": "OL37107139W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 2520438,
+          "coverUrl": "https://covers.openlibrary.org/b/id/2520438-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Harry Potter and the philosopher's stone [1/2]",
+          "author": "J. K. Rowling",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2020,
+          "openLibraryWorkId": "OL27455200W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 13572085,
+          "coverUrl": "https://covers.openlibrary.org/b/id/13572085-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Harry Potter and the Philosopher's Stone - Ukrainian Edition",
+          "author": "J. K. Rowling",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2017,
+          "openLibraryWorkId": "OL45832887W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 15241513,
+          "coverUrl": "https://covers.openlibrary.org/b/id/15241513-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        }
+      ],
+      "status": "incomplete"
+    },
+    "8b7c94625b1c2338658a40bfe6d9f206d78e12b10d9c5e6e96918a4452738b72": {
+      "query": {
+        "title": "The Sealed Nectar",
+        "author": "Safi-ur-Rahman al-Mubarakpuri"
+      },
+      "candidates": [
+        {
+          "title": "The Sealed nectar (Ar-Raheeq Al-Makhtum)",
+          "author": "Safi-ur-Rahman al-Mubarakpuri",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2002,
+          "openLibraryWorkId": "OL13540891W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 4933382,
+          "coverUrl": "https://covers.openlibrary.org/b/id/4933382-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "The Sealed nectar",
+          "author": "Safi-ur-Rahman al-Mubarakpuri",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2002,
+          "openLibraryWorkId": "OL43338671W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": null,
+          "coverUrl": null,
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "AR-RAHEEQ AL-MAKHTUM (the sealed nectar) biography of the noble prophet",
+          "author": "Safi-ur-Rahman Al-Mubarakpuri",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 1996,
+          "openLibraryWorkId": "OL46705791W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 15311454,
+          "coverUrl": "https://covers.openlibrary.org/b/id/15311454-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        }
+      ],
+      "status": "incomplete"
+    },
+    "3bf59840277e77b0e137cf6b632449a5f4be73fae35782c7bef9d00c5892b4da": {
+      "query": {
+        "title": "The Study Quran",
+        "author": "Seyyed Hossein Nasr, editor"
+      },
+      "candidates": [],
+      "status": "not_found"
+    },
+    "c25da2861a038aa0299a04223d9273be96db925b0fffd78fe5b35864d2a6d588": {
+      "query": {
+        "title": "Muhammad: His Life Based on the Earliest Sources",
+        "author": "Martin Lings"
+      },
+      "candidates": [],
+      "status": "not_found"
+    },
+    "bb5107d30a400b354e4ede4eeff681ba3747b167e9374dabf89ecde168552394": {
+      "query": {
+        "title": "Islam: A Short History",
+        "author": "Karen Armstrong"
+      },
+      "candidates": [],
+      "status": "not_found"
+    },
+    "c4309b6e59cd5ee8f74b2520650b472fbf7dea340bdb16b759b2d8e139a5a692": {
+      "query": {
+        "title": "Chemistry: The Central Science",
+        "author": "Theodore L. Brown, H. Eugene LeMay Jr., Bruce E. Bursten, and Catherine J. Murphy"
+      },
+      "candidates": [],
+      "status": "not_found"
+    },
+    "26e26c7b3ef46c94da5f4f94239999d2595c9792fcdae9a0950f626058547138": {
+      "query": {
+        "title": "Human Physiology: An Integrated Approach",
+        "author": "Dee Unglaub Silverthorn"
+      },
+      "candidates": [
+        {
+          "title": "Human Physiology : An Integrated Approach",
+          "author": "Dee Unglaub Silverthorn",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2009,
+          "openLibraryWorkId": "OL21438230W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": null,
+          "coverUrl": null,
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Human physiology : an integrated approach - 8. edición",
+          "author": "Dee Unglaub Silverthorn",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2019,
+          "openLibraryWorkId": "OL17933647W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 8264011,
+          "coverUrl": "https://covers.openlibrary.org/b/id/8264011-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Human Physiology-An Integrated Approach",
+          "author": "Dee Unglaub Silverthorn",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2007,
+          "openLibraryWorkId": "OL2664647W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": null,
+          "coverUrl": null,
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Human Physiology : An Integrated Approach, Media Update",
+          "author": "Dee Unglaub Silverthorn",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2008,
+          "openLibraryWorkId": "OL21447778W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": null,
+          "coverUrl": null,
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Human Physiology An Integrated Approach Student Workbook",
+          "author": "Dee Unglaub Silverthorn",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2012,
+          "openLibraryWorkId": "OL17435900W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 7574128,
+          "coverUrl": "https://covers.openlibrary.org/b/id/7574128-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Human Physiology: An Integrated Approach, Books a la Carte Edition (6th Edition)",
+          "author": "Dee Unglaub Silverthorn",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2012,
+          "openLibraryWorkId": "OL19352307W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 8464528,
+          "coverUrl": "https://covers.openlibrary.org/b/id/8464528-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        }
+      ],
+      "status": "incomplete"
+    },
+    "b40f0fc3c072e14c5a282f52683bf7659db115f65f1a3846d8d151b8098a0b66": {
+      "query": {
+        "title": "Sapiens: A Brief History of Humankind",
+        "author": "Yuval Noah Harari"
+      },
+      "candidates": [],
+      "status": "not_found"
+    },
+    "1823a568afc169840b9640b38e27bf356c0bcdaa59bfd6228dcad4c9b34e1ecd": {
+      "query": {
+        "title": "Man’s Search for Meaning",
+        "author": "Viktor E. Frankl"
+      },
+      "candidates": [
+        {
+          "title": "Man's Search for Meaning adapted for Young Adults [adaptation]",
+          "author": "Viktor Emil Frankl",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2017,
+          "openLibraryWorkId": "OL24557376W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 11203708,
+          "coverUrl": "https://covers.openlibrary.org/b/id/11203708-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Man's Search for Ultimate Meaning",
+          "author": "Viktor Emil Frankl",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 1997,
+          "openLibraryWorkId": "OL8257090W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 465226,
+          "coverUrl": "https://covers.openlibrary.org/b/id/465226-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "man's search for meaning an introduction to logotherapy",
+          "author": "Viktor Emil Frankl",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 1967,
+          "openLibraryWorkId": "OL43270708W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": null,
+          "coverUrl": null,
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Man's Search for Meaning : An Introduction to Logotherapy",
+          "author": "Viktor Emil Frankl",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 1968,
+          "openLibraryWorkId": "OL31263386W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": null,
+          "coverUrl": null,
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "MAN'S SEARCH FOR MEANING",
+          "author": "VIKTOR E. FRANKL",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 2014,
+          "openLibraryWorkId": "OL46760483W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 15353380,
+          "coverUrl": "https://covers.openlibrary.org/b/id/15353380-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        },
+        {
+          "title": "Mans Search for Meaning",
+          "author": "Viktor E. Frankl",
+          "isbn": null,
+          "publisher": null,
+          "publicationYear": 1963,
+          "openLibraryWorkId": "OL47019372W",
+          "openLibraryEditionId": null,
+          "editionCandidates": [],
+          "coverId": 15658375,
+          "coverUrl": "https://covers.openlibrary.org/b/id/15658375-M.jpg?default=false",
+          "verificationLevel": "work",
+          "metadataSource": "openlibrary"
+        }
+      ],
+      "status": "incomplete"
+    }
+  },
+  "discoveries": {
+    "seed_cs_03_computer_networking_a_top_down_approach": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:34:28Z"
+    },
+    "seed_cs_05_introduction_to_algorithms": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:34:30Z"
+    },
+    "seed_cs_07_artificial_intelligence_a_modern_approach": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:34:30Z"
+    },
+    "seed_cs_08_database_system_concepts": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:34:33Z"
+    },
+    "seed_cs_09_structure_and_interpretation_of_computer_p": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:34:37Z"
+    },
+    "seed_eng_06_shigley_s_mechanical_engineering_design": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:34:37Z"
+    },
+    "seed_eng_07_materials_science_and_engineering_an_intro": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:34:43Z"
+    },
+    "seed_eng_12_reinforced_concrete_mechanics_and_design": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:34:45Z"
+    },
+    "seed_eng_15_fundamentals_of_thermodynamics": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:34:49Z"
+    },
+    "seed_math_08_differential_equations_and_boundary_value_": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:34:49Z"
+    },
+    "seed_phy_03_introduction_to_electrodynamics": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:34:51Z"
+    },
+    "seed_phy_05_quantum_mechanics_concepts_and_application": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:34:53Z"
+    },
+    "seed_phy_07_introduction_to_quantum_mechanics": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:35:04Z"
+    },
+    "seed_phy_09_the_feynman_lectures_on_physics": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:35:06Z"
+    },
+    "seed_bus_05_operations_management": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:35:18Z"
+    },
+    "seed_bus_08_business_communication_process_and_product": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:35:23Z"
+    },
+    "seed_lit_07_things_fall_apart": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:35:35Z"
+    },
+    "seed_lit_09_the_handmaid_s_tale": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:35:35Z"
+    },
+    "seed_lit_18_the_namesake": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:35:37Z"
+    },
+    "seed_lit_20_harry_potter_and_the_philosopher_s_stone": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:35:37Z"
+    },
+    "seed_isl_01_the_sealed_nectar": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:35:39Z"
+    },
+    "seed_isl_03_the_study_quran": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:35:39Z"
+    },
+    "seed_isl_04_muhammad_his_life_based_on_the_earliest_so": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:35:39Z"
+    },
+    "seed_isl_05_islam_a_short_history": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:35:39Z"
+    },
+    "seed_chem_01_chemistry_the_central_science": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:35:48Z"
+    },
+    "seed_bio_04_human_physiology_an_integrated_approach": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:35:57Z"
+    },
+    "seed_gk_03_sapiens_a_brief_history_of_humankind": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:35:57Z"
+    },
+    "seed_gk_05_man_s_search_for_meaning": {
+      "status": "not_found",
+      "candidates": [],
+      "checkedAt": "2026-12-12T17:35:57Z"
+    }
+  }
+}

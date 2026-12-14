@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 180">
+  <g transform="translate(8 10)">
+    <path d="M120 137 Q78 106 27 117 L27 36 Q78 23 120 59 Q162 23 213 36 L213 117 Q162 106 120 137Z" fill="none" stroke="#F5EBDD" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M120 59V137" stroke="#F5EBDD" stroke-width="5"/>
+    <path d="M157 30V81L171 69L185 81V30" fill="#DDBB77"/>
+  </g>
+  <text x="270" y="85" fill="#F5EBDD" font-family="Inter, sans-serif" font-size="44" font-weight="600">Smart Library</text>
+  <text x="272" y="123" fill="#DDBB77" font-family="Inter, sans-serif" font-size="20" font-weight="400" letter-spacing="1.2">Discover. Learn. Grow.</text>
+</svg>

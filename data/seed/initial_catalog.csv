@@ -1,0 +1,101 @@
+id,title,author,isbn,category,description,publisher,publicationYear,shelfLocation,totalCopies,availableCopies,isActive,coverUrl,openLibraryWorkId,openLibraryEditionId,metadataSource
+seed_cs_01_clean_code,Clean Code,Robert C. Martin,,Computer Science,,,,CS-A-01,5,5,True,,,,manual
+seed_cs_02_designing_data_intensive_applications,Designing Data-Intensive Applications,Martin Kleppmann,,Computer Science,,,,CS-A-02,12,12,True,,,,manual
+seed_cs_03_computer_networking_a_top_down_approach,Computer Networking: A Top-Down Approach,James Kurose and Keith Ross,,Computer Science,,,,CS-A-03,8,8,True,,,,manual
+seed_cs_04_operating_system_concepts,Operating System Concepts,"Abraham Silberschatz, Peter Baer Galvin, and Greg Gagne",,Computer Science,,,,CS-A-04,4,4,True,,,,manual
+seed_cs_05_introduction_to_algorithms,Introduction to Algorithms,"Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein",,Computer Science,,,,CS-A-05,11,11,True,,,,manual
+seed_cs_06_the_pragmatic_programmer,The Pragmatic Programmer,Andrew Hunt and David Thomas,,Computer Science,,,,CS-A-06,7,7,True,,,,manual
+seed_cs_07_artificial_intelligence_a_modern_approach,Artificial Intelligence: A Modern Approach,Stuart Russell and Peter Norvig,,Computer Science,,,,CS-A-07,3,3,True,,,,manual
+seed_cs_08_database_system_concepts,Database System Concepts,"Abraham Silberschatz, Henry F. Korth, and S. Sudarshan",,Computer Science,,,,CS-A-08,10,10,True,,,,manual
+seed_cs_09_structure_and_interpretation_of_computer_p,Structure and Interpretation of Computer Programs,Harold Abelson and Gerald Jay Sussman,,Computer Science,,,,CS-A-09,6,6,True,,,,manual
+seed_cs_10_code_complete,Code Complete,Steve McConnell,,Computer Science,,,,CS-A-10,2,2,True,,,,manual
+seed_eng_01_engineering_mechanics_statics,Engineering Mechanics: Statics,R. C. Hibbeler,,Engineering,,,,ENG-A-01,9,9,True,,,,manual
+seed_eng_02_engineering_mechanics_dynamics,Engineering Mechanics: Dynamics,R. C. Hibbeler,,Engineering,,,,ENG-A-02,5,5,True,,,,manual
+seed_eng_03_fundamentals_of_electric_circuits,Fundamentals of Electric Circuits,Charles K. Alexander and Matthew N. O. Sadiku,,Engineering,,,,ENG-A-03,12,12,True,,,,manual
+seed_eng_04_electric_machinery_fundamentals,Electric Machinery Fundamentals,Stephen J. Chapman,,Engineering,,,,ENG-A-04,8,8,True,,,,manual
+seed_eng_05_mechanics_of_materials,Mechanics of Materials,"Ferdinand P. Beer, E. Russell Johnston Jr., John T. DeWolf, and David F. Mazurek",,Engineering,,,,ENG-A-05,4,4,True,,,,manual
+seed_eng_06_shigley_s_mechanical_engineering_design,Shigley’s Mechanical Engineering Design,Richard G. Budynas and J. Keith Nisbett,,Engineering,,,,ENG-A-06,11,11,True,,,,manual
+seed_eng_07_materials_science_and_engineering_an_intro,Materials Science and Engineering: An Introduction,William D. Callister Jr. and David G. Rethwisch,,Engineering,,,,ENG-A-07,7,7,True,,,,manual
+seed_eng_08_fluid_mechanics,Fluid Mechanics,Frank M. White,,Engineering,,,,ENG-A-08,3,3,True,,,,manual
+seed_eng_09_fundamentals_of_aerodynamics,Fundamentals of Aerodynamics,John D. Anderson Jr.,,Engineering,,,,ENG-A-09,10,10,True,,,,manual
+seed_eng_10_structural_analysis,Structural Analysis,R. C. Hibbeler,,Engineering,,,,ENG-A-10,6,6,True,,,,manual
+seed_eng_11_steel_design,Steel Design,William T. Segui,,Engineering,,,,ENG-A-11,2,2,True,,,,manual
+seed_eng_12_reinforced_concrete_mechanics_and_design,Reinforced Concrete: Mechanics and Design,James K. Wight and James G. MacGregor,,Engineering,,,,ENG-A-12,9,9,True,,,,manual
+seed_eng_13_engineering_circuit_analysis,Engineering Circuit Analysis,"William H. Hayt, Jack E. Kemmerly, and Steven M. Durbin",,Engineering,,,,ENG-A-13,5,5,True,,,,manual
+seed_eng_14_signals_and_systems,Signals and Systems,"Alan V. Oppenheim, Alan S. Willsky, and S. Hamid Nawab",,Engineering,,,,ENG-A-14,12,12,True,,,,manual
+seed_eng_15_fundamentals_of_thermodynamics,Fundamentals of Thermodynamics,"Michael J. Moran, Howard N. Shapiro, Daisie D. Boettner, and Margaret B. Bailey",,Engineering,,,,ENG-A-15,8,8,True,,,,manual
+seed_math_01_calculus,Calculus,James Stewart,,Mathematics,,,,MATH-A-01,4,4,True,,,,manual
+seed_math_02_introduction_to_linear_algebra,Introduction to Linear Algebra,Gilbert Strang,,Mathematics,,,,MATH-A-02,11,11,True,,,,manual
+seed_math_03_discrete_mathematics_and_its_applications,Discrete Mathematics and Its Applications,Kenneth H. Rosen,,Mathematics,,,,MATH-A-03,7,7,True,,,,manual
+seed_math_04_abstract_algebra,Abstract Algebra,David S. Dummit and Richard M. Foote,,Mathematics,,,,MATH-A-04,3,3,True,,,,manual
+seed_math_05_elementary_number_theory,Elementary Number Theory,David M. Burton,,Mathematics,,,,MATH-A-05,10,10,True,,,,manual
+seed_math_06_introduction_to_probability,Introduction to Probability,Joseph K. Blitzstein and Jessica Hwang,,Mathematics,,,,MATH-A-06,6,6,True,,,,manual
+seed_math_07_principles_of_mathematical_analysis,Principles of Mathematical Analysis,Walter Rudin,,Mathematics,,,,MATH-A-07,2,2,True,,,,manual
+seed_math_08_differential_equations_and_boundary_value_,Differential Equations and Boundary Value Problems,Dennis G. Zill and Michael R. Cullen,,Mathematics,,,,MATH-A-08,9,9,True,,,,manual
+seed_math_09_numerical_analysis,Numerical Analysis,Richard L. Burden and J. Douglas Faires,,Mathematics,,,,MATH-A-09,5,5,True,,,,manual
+seed_math_10_a_book_of_abstract_algebra,A Book of Abstract Algebra,Charles C. Pinter,,Mathematics,,,,MATH-A-10,12,12,True,,,,manual
+seed_phy_01_university_physics,University Physics,Hugh D. Young and Roger A. Freedman,,Physics,,,,PHY-A-01,8,8,True,,,,manual
+seed_phy_02_fundamentals_of_physics,Fundamentals of Physics,"David Halliday, Robert Resnick, and Jearl Walker",,Physics,,,,PHY-A-02,4,4,True,,,,manual
+seed_phy_03_introduction_to_electrodynamics,Introduction to Electrodynamics,David J. Griffiths,,Physics,,,,PHY-A-03,11,11,True,,,,manual
+seed_phy_04_classical_mechanics,Classical Mechanics,John R. Taylor,,Physics,,,,PHY-A-04,7,7,True,,,,manual
+seed_phy_05_quantum_mechanics_concepts_and_application,Quantum Mechanics: Concepts and Applications,Nouredine Zettili,,Physics,,,,PHY-A-05,3,3,True,,,,manual
+seed_phy_06_an_introduction_to_thermal_physics,An Introduction to Thermal Physics,Daniel V. Schroeder,,Physics,,,,PHY-A-06,10,10,True,,,,manual
+seed_phy_07_introduction_to_quantum_mechanics,Introduction to Quantum Mechanics,David J. Griffiths and Darrell F. Schroeter,,Physics,,,,PHY-A-07,6,6,True,,,,manual
+seed_phy_08_modern_physics,Modern Physics,Paul A. Tipler and Ralph A. Llewellyn,,Physics,,,,PHY-A-08,2,2,True,,,,manual
+seed_phy_09_the_feynman_lectures_on_physics,The Feynman Lectures on Physics,"Richard P. Feynman, Robert B. Leighton, and Matthew Sands",,Physics,,,,PHY-A-09,9,9,True,,,,manual
+seed_phy_10_optics,Optics,Eugene Hecht,,Physics,,,,PHY-A-10,5,5,True,,,,manual
+seed_bus_01_principles_of_marketing,Principles of Marketing,Philip Kotler and Gary Armstrong,,Business and Management,,,,BUS-A-01,12,12,True,,,,manual
+seed_bus_02_management,Management,Stephen P. Robbins and Mary Coulter,,Business and Management,,,,BUS-A-02,8,8,True,,,,manual
+seed_bus_03_financial_accounting,Financial Accounting,"Robert Libby, Patricia Libby, and Frank Hodge",,Business and Management,,,,BUS-A-03,4,4,True,,,,manual
+seed_bus_04_corporate_finance,Corporate Finance,Jonathan Berk and Peter DeMarzo,,Business and Management,,,,BUS-A-04,11,11,True,,,,manual
+seed_bus_05_operations_management,Operations Management,"Jay Heizer, Barry Render, and Chuck Munson",,Business and Management,,,,BUS-A-05,7,7,True,,,,manual
+seed_bus_06_organizational_behavior,Organizational Behavior,Stephen P. Robbins and Timothy A. Judge,,Business and Management,,,,BUS-A-06,3,3,True,,,,manual
+seed_bus_07_human_resource_management,Human Resource Management,Gary Dessler,,Business and Management,,,,BUS-A-07,10,10,True,,,,manual
+seed_bus_08_business_communication_process_and_product,Business Communication: Process and Product,Mary Ellen Guffey and Dana Loewy,,Business and Management,,,,BUS-A-08,6,6,True,,,,manual
+seed_bus_09_entrepreneurship,Entrepreneurship,"Robert D. Hisrich, Michael P. Peters, and Dean A. Shepherd",,Business and Management,,,,BUS-A-09,2,2,True,,,,manual
+seed_bus_10_the_lean_startup,The Lean Startup,Eric Ries,,Business and Management,,,,BUS-A-10,9,9,True,,,,manual
+seed_lit_01_pride_and_prejudice,Pride and Prejudice,Jane Austen,,English and Literature,,,,LIT-A-01,5,5,True,,,,manual
+seed_lit_02_jane_eyre,Jane Eyre,Charlotte Brontë,,English and Literature,,,,LIT-A-02,12,12,True,,,,manual
+seed_lit_03_great_expectations,Great Expectations,Charles Dickens,,English and Literature,,,,LIT-A-03,8,8,True,,,,manual
+seed_lit_04_to_kill_a_mockingbird,To Kill a Mockingbird,Harper Lee,,English and Literature,,,,LIT-A-04,4,4,True,,,,manual
+seed_lit_05_nineteen_eighty_four,Nineteen Eighty-Four,George Orwell,,English and Literature,,,,LIT-A-05,11,11,True,,,,manual
+seed_lit_06_the_great_gatsby,The Great Gatsby,F. Scott Fitzgerald,,English and Literature,,,,LIT-A-06,7,7,True,,,,manual
+seed_lit_07_things_fall_apart,Things Fall Apart,Chinua Achebe,,English and Literature,,,,LIT-A-07,3,3,True,,,,manual
+seed_lit_08_beloved,Beloved,Toni Morrison,,English and Literature,,,,LIT-A-08,10,10,True,,,,manual
+seed_lit_09_the_handmaid_s_tale,The Handmaid’s Tale,Margaret Atwood,,English and Literature,,,,LIT-A-09,6,6,True,,,,manual
+seed_lit_10_the_kite_runner,The Kite Runner,Khaled Hosseini,,English and Literature,,,,LIT-A-10,2,2,True,,,,manual
+seed_lit_11_one_hundred_years_of_solitude,One Hundred Years of Solitude,Gabriel García Márquez,,English and Literature,,,,LIT-A-11,9,9,True,,,,manual
+seed_lit_12_the_book_thief,The Book Thief,Markus Zusak,,English and Literature,,,,LIT-A-12,5,5,True,,,,manual
+seed_lit_13_the_alchemist,The Alchemist,Paulo Coelho,,English and Literature,,,,LIT-A-13,12,12,True,,,,manual
+seed_lit_14_the_old_man_and_the_sea,The Old Man and the Sea,Ernest Hemingway,,English and Literature,,,,LIT-A-14,8,8,True,,,,manual
+seed_lit_15_frankenstein,Frankenstein,Mary Shelley,,English and Literature,,,,LIT-A-15,4,4,True,,,,manual
+seed_lit_16_wuthering_heights,Wuthering Heights,Emily Brontë,,English and Literature,,,,LIT-A-16,11,11,True,,,,manual
+seed_lit_17_the_catcher_in_the_rye,The Catcher in the Rye,J. D. Salinger,,English and Literature,,,,LIT-A-17,7,7,True,,,,manual
+seed_lit_18_the_namesake,The Namesake,Jhumpa Lahiri,,English and Literature,,,,LIT-A-18,3,3,True,,,,manual
+seed_lit_19_the_hobbit,The Hobbit,J. R. R. Tolkien,,English and Literature,,,,LIT-A-19,10,10,True,,,,manual
+seed_lit_20_harry_potter_and_the_philosopher_s_stone,Harry Potter and the Philosopher’s Stone,J. K. Rowling,,English and Literature,,,,LIT-A-20,6,6,True,,,,manual
+seed_isl_01_the_sealed_nectar,The Sealed Nectar,Safi-ur-Rahman al-Mubarakpuri,,Islamic Studies,,,,ISL-A-01,2,2,True,,,,manual
+seed_isl_02_in_the_footsteps_of_the_prophet,In the Footsteps of the Prophet,Tariq Ramadan,,Islamic Studies,,,,ISL-A-02,9,9,True,,,,manual
+seed_isl_03_the_study_quran,The Study Quran,"Seyyed Hossein Nasr, editor",,Islamic Studies,,,,ISL-A-03,5,5,True,,,,manual
+seed_isl_04_muhammad_his_life_based_on_the_earliest_so,Muhammad: His Life Based on the Earliest Sources,Martin Lings,,Islamic Studies,,,,ISL-A-04,12,12,True,,,,manual
+seed_isl_05_islam_a_short_history,Islam: A Short History,Karen Armstrong,,Islamic Studies,,,,ISL-A-05,8,8,True,,,,manual
+seed_chem_01_chemistry_the_central_science,Chemistry: The Central Science,"Theodore L. Brown, H. Eugene LeMay Jr., Bruce E. Bursten, and Catherine J. Murphy",,Chemistry,,,,CHEM-A-01,4,4,True,,,,manual
+seed_chem_02_organic_chemistry,Organic Chemistry,Paula Yurkanis Bruice,,Chemistry,,,,CHEM-A-02,11,11,True,,,,manual
+seed_chem_03_physical_chemistry,Physical Chemistry,Peter Atkins and Julio de Paula,,Chemistry,,,,CHEM-A-03,7,7,True,,,,manual
+seed_chem_04_inorganic_chemistry,Inorganic Chemistry,Catherine E. Housecroft and Alan G. Sharpe,,Chemistry,,,,CHEM-A-04,3,3,True,,,,manual
+seed_chem_05_analytical_chemistry,Analytical Chemistry,Gary D. Christian,,Chemistry,,,,CHEM-A-05,10,10,True,,,,manual
+seed_bio_01_campbell_biology,Campbell Biology,"Lisa A. Urry, Michael L. Cain, Steven A. Wasserman, Peter V. Minorsky, and Rebecca B. Orr",,Biology,,,,BIO-A-01,6,6,True,,,,manual
+seed_bio_02_molecular_biology_of_the_cell,Molecular Biology of the Cell,"Bruce Alberts, Alexander Johnson, Julian Lewis, David Morgan, Martin Raff, Keith Roberts, and Peter Walter",,Biology,,,,BIO-A-02,2,2,True,,,,manual
+seed_bio_03_principles_of_genetics,Principles of Genetics,D. Peter Snustad and Michael J. Simmons,,Biology,,,,BIO-A-03,9,9,True,,,,manual
+seed_bio_04_human_physiology_an_integrated_approach,Human Physiology: An Integrated Approach,Dee Unglaub Silverthorn,,Biology,,,,BIO-A-04,5,5,True,,,,manual
+seed_bio_05_the_selfish_gene,The Selfish Gene,Richard Dawkins,,Biology,,,,BIO-A-05,12,12,True,,,,manual
+seed_gk_01_a_brief_history_of_time,A Brief History of Time,Stephen Hawking,,General Knowledge,,,,GK-A-01,8,8,True,,,,manual
+seed_gk_02_cosmos,Cosmos,Carl Sagan,,General Knowledge,,,,GK-A-02,4,4,True,,,,manual
+seed_gk_03_sapiens_a_brief_history_of_humankind,Sapiens: A Brief History of Humankind,Yuval Noah Harari,,General Knowledge,,,,GK-A-03,11,11,True,,,,manual
+seed_gk_04_the_diary_of_a_young_girl,The Diary of a Young Girl,Anne Frank,,General Knowledge,,,,GK-A-04,7,7,True,,,,manual
+seed_gk_05_man_s_search_for_meaning,Man’s Search for Meaning,Viktor E. Frankl,,General Knowledge,,,,GK-A-05,3,3,True,,,,manual
+seed_gk_06_the_art_of_war,The Art of War,Sun Tzu,,General Knowledge,,,,GK-A-06,10,10,True,,,,manual
+seed_gk_07_a_short_history_of_nearly_everything,A Short History of Nearly Everything,Bill Bryson,,General Knowledge,,,,GK-A-07,6,6,True,,,,manual
+seed_gk_08_the_immortal_life_of_henrietta_lacks,The Immortal Life of Henrietta Lacks,Rebecca Skloot,,General Knowledge,,,,GK-A-08,2,2,True,,,,manual
+seed_gk_09_educated,Educated,Tara Westover,,General Knowledge,,,,GK-A-09,9,9,True,,,,manual
+seed_gk_10_the_power_of_habit,The Power of Habit,Charles Duhigg,,General Knowledge,,,,GK-A-10,5,5,True,,,,manual
