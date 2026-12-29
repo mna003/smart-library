@@ -145,6 +145,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
       children: [
         Text(
           'Good morning, $firstName',
+          key: const ValueKey('admin-dashboard-greeting'),
           style: Theme.of(context).textTheme.headlineSmall
               ?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.5),
         ),

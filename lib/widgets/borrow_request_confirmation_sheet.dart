@@ -133,6 +133,7 @@ class _BorrowRequestConfirmationSheetState
                         Expanded(
                           child: Text(
                             'Confirm borrowing request',
+                            key: const ValueKey('borrow-confirmation-heading'),
                             style: theme.textTheme.titleLarge,
                           ),
                         ),

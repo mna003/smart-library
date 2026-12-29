@@ -41,11 +41,18 @@ class _BorrowingManagementScreenState extends State<BorrowingManagementScreen> {
             padding: const EdgeInsets.all(12),
             child: SegmentedButton<int>(
               segments: [
-                const ButtonSegment(value: 0, label: Text('Requests')),
+                const ButtonSegment(
+                  value: 0,
+                  label: Text(
+                    'Requests',
+                    key: ValueKey('admin-requests-segment'),
+                  ),
+                ),
                 ButtonSegment(
                   value: 1,
                   label: Text(
                     compact ? 'Loans & returns' : 'Active loans & returns',
+                    key: const ValueKey('admin-loans-returns-segment'),
                   ),
                 ),
               ],
@@ -108,7 +115,12 @@ class _BorrowingManagementScreenState extends State<BorrowingManagementScreen> {
           ),
           Expanded(
             child: items.isEmpty
-                ? Center(child: Text('No $statusFilter requests.'))
+                ? Center(
+                    child: Text(
+                      'No $statusFilter requests.',
+                      key: ValueKey('admin-requests-empty-$statusFilter'),
+                    ),
+                  )
                 : ListView.builder(
                     padding: const EdgeInsets.fromLTRB(12, 4, 12, 20),
                     itemCount: items.length,
@@ -207,7 +219,10 @@ class _BorrowingManagementScreenState extends State<BorrowingManagementScreen> {
       final ok = await AppNavigation.dialog<bool>(
         context: context,
         builder: (c) => AlertDialog(
-          title: const Text('Approve request?'),
+          title: const Text(
+            'Approve request?',
+            key: ValueKey('admin-approve-request-dialog-title'),
+          ),
           content: Text('Issue “${r.bookTitle}” to ${r.studentName}?'),
           actions: [
             TextButton(
@@ -242,7 +257,10 @@ class _BorrowingManagementScreenState extends State<BorrowingManagementScreen> {
     final ok = await AppNavigation.dialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Confirm return?'),
+        title: const Text(
+          'Confirm return?',
+          key: ValueKey('admin-confirm-return-dialog-title'),
+        ),
         content: Text('Mark “${loan.bookTitle}” returned?'),
         actions: [
           TextButton(

@@ -19,9 +19,21 @@ class AuthGate extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
-    if (auth.isInitializing) return const SplashScreen();
-    if (auth.authUser == null) return const LoginScreen();
-    if (auth.isLoadingProfile) return const SplashScreen();
+    if (auth.isInitializing) {
+      return const KeyedSubtree(
+        key: ValueKey('auth-gate-initializing'),
+        child: SplashScreen(),
+      );
+    }
+    if (auth.authUser == null) {
+      return const LoginScreen(key: ValueKey('auth-gate-login'));
+    }
+    if (auth.isLoadingProfile) {
+      return const KeyedSubtree(
+        key: ValueKey('auth-gate-profile-loading'),
+        child: SplashScreen(),
+      );
+    }
     if (auth.errorMessage != null &&
         auth.profile == null &&
         !auth.profileMissing) {
@@ -32,19 +44,26 @@ class AuthGate extends StatelessWidget {
       );
     }
     if (auth.profileMissing) {
-      return const RegistrationScreen(completingProfile: true);
+      return const RegistrationScreen(
+        key: ValueKey('auth-gate-profile-missing'),
+        completingProfile: true,
+      );
     }
     final profile = auth.profile;
     if (profile == null) return const SplashScreen();
     if (!profile.isActive) return const _DisabledAccountScreen();
     if (profile.isAdmin) {
       return AdminDashboardScreen(
+        key: const ValueKey('admin-dashboard'),
         profile: profile,
         reportRepository: reportRepository,
       );
     }
     if (profile.role == 'student') {
-      return StudentDashboardScreen(profile: profile);
+      return StudentDashboardScreen(
+        key: const ValueKey('student-dashboard'),
+        profile: profile,
+      );
     }
     return _AccountIssueScreen(
       message: 'This account has an unsupported role. Contact your librarian.',

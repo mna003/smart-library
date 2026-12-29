@@ -584,7 +584,13 @@ class _Heading extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(2, 12, 2, 8),
-    child: Text(label, style: Theme.of(context).textTheme.titleMedium),
+    child: Text(
+      label,
+      key: ValueKey(
+        'my-books-section-${label.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-')}',
+      ),
+      style: Theme.of(context).textTheme.titleMedium,
+    ),
   );
 }
 

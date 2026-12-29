@@ -18,7 +18,9 @@ class BookDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Book details')),
+    appBar: AppBar(
+      title: const Text('Book details', key: ValueKey('book-details-heading')),
+    ),
     bottomNavigationBar: LayoutBuilder(
       builder: (context, constraints) => constraints.maxWidth >= 700
           ? const SizedBox.shrink()
@@ -359,6 +361,7 @@ class _RequestBookButtonState extends State<_RequestBookButton> {
           const SnackBar(
             content: Text(
               'Request sent. It will not reserve a copy until approved.',
+              key: ValueKey('borrow-request-success-message'),
             ),
           ),
         );

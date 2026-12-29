@@ -35,6 +35,7 @@ class _BookCatalogScreenState extends State<BookCatalogScreen> {
             children: [
               Text(
                 'Explore catalog',
+                key: const ValueKey('student-catalog-heading'),
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: 8),

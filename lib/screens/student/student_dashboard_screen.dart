@@ -184,6 +184,7 @@ class _StudentHome extends StatelessWidget {
       children: [
         Text(
           'Welcome, $firstName',
+          key: const ValueKey('student-home-greeting'),
           style: Theme.of(context).textTheme.headlineSmall,
         ),
         const SizedBox(height: 3),

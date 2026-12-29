@@ -29,6 +29,7 @@ late FirebaseApp _firebaseApp;
 late FirebaseAuth _auth;
 late FirebaseFirestore _firestore;
 late ThemePreferenceController _themePreferences;
+late AuthProvider _authProvider;
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -66,6 +67,10 @@ void main() {
     await _auth.useAuthEmulator(host, 9099);
     _firestore = FirebaseFirestore.instanceFor(app: _firebaseApp);
     _firestore.useFirestoreEmulator(host, 8080);
+    debugPrint(
+      '[integration] Firebase project=$_projectId; '
+      'Auth emulator=$host:9099; Firestore emulator=$host:8080.',
+    );
 
     _themePreferences = ThemePreferenceController();
     await _themePreferences.load();
@@ -87,7 +92,7 @@ void main() {
         MultiProvider(
           providers: [
             ChangeNotifierProvider<AuthProvider>(
-              create: (_) => AuthProvider(
+              create: (_) => _authProvider = AuthProvider(
                 service: AuthService(auth: _auth, firestore: _firestore),
               ),
             ),
@@ -113,22 +118,40 @@ void main() {
         ),
       );
 
-      await _pumpUntil(tester, find.text('Welcome back'));
+      await _waitForLogin(tester, 'initial signed-out state');
       await _signIn(tester, _studentEmail, _studentPassword);
-      await _pumpUntil(tester, find.text('Welcome, Amina'));
+      await _waitForDashboard(
+        tester,
+        role: 'student',
+        expectedEmail: _studentEmail,
+        expectedProfileName: 'Amina Lab',
+      );
 
       await tester.tap(find.byKey(const ValueKey('liquid-tab-explore')));
-      await _pumpUntil(tester, find.text('Explore catalog'));
+      await _pumpUntil(
+        tester,
+        find.byKey(const ValueKey('student-catalog-heading')),
+        description: 'student explore tab',
+      );
       await _tapVisible(tester, find.text(_bookTitle));
-      await _pumpUntil(tester, find.text('Book details'));
+      await _pumpUntil(
+        tester,
+        find.byKey(const ValueKey('book-details-heading')),
+        description: 'book details route',
+      );
       expect(find.text('About this book'), findsOneWidget);
       await tester.ensureVisible(find.text('Request book'));
       await tester.tap(find.text('Request book'));
-      await _pumpUntil(tester, find.text('Confirm borrowing request'));
+      await _pumpUntil(
+        tester,
+        find.byKey(const ValueKey('borrow-confirmation-heading')),
+        description: 'borrow confirmation sheet',
+      );
       await tester.tap(find.text('Confirm request'));
       await _pumpUntil(
         tester,
-        find.text('Request sent. It will not reserve a copy until approved.'),
+        find.byKey(const ValueKey('borrow-request-success-message')),
+        description: 'borrow request success feedback',
       );
       await tester.pageBack();
       await _pumpUntil(
@@ -136,7 +159,11 @@ void main() {
         find.byKey(const ValueKey('liquid-nav-capsule')),
       );
       await tester.tap(find.byKey(const ValueKey('liquid-tab-my-books')));
-      await _pumpUntil(tester, find.text('Waiting for librarian approval'));
+      await _pumpUntil(
+        tester,
+        find.text('Waiting for librarian approval'),
+        description: 'pending request visible to student',
+      );
 
       final studentUid = _auth.currentUser!.uid;
       final requestQuery = await _firestore
@@ -148,15 +175,28 @@ void main() {
       expect(requestQuery.docs.single.data()['status'], 'pending');
 
       await _auth.signOut();
-      await _pumpUntil(tester, find.text('Welcome back'));
+      await _waitForLogin(tester, 'after student sign-out');
       await _signIn(tester, _librarianEmail, _librarianPassword);
-      await _pumpUntil(tester, find.text('Good morning, Lab'));
+      await _waitForDashboard(
+        tester,
+        role: 'admin',
+        expectedEmail: _librarianEmail,
+        expectedProfileName: 'Lab Librarian',
+      );
       await tester.tap(find.byKey(const ValueKey('liquid-tab-requests')));
       await _pumpUntil(tester, find.text(_bookTitle));
       await tester.tap(find.byTooltip('Approve'));
-      await _pumpUntil(tester, find.text('Approve request?'));
+      await _pumpUntil(
+        tester,
+        find.byKey(const ValueKey('admin-approve-request-dialog-title')),
+        description: 'administrator approval dialog',
+      );
       await tester.tap(find.widgetWithText(FilledButton, 'Approve'));
-      await _pumpUntil(tester, find.text('No pending requests.'));
+      await _pumpUntil(
+        tester,
+        find.byKey(const ValueKey('admin-requests-empty-pending')),
+        description: 'approved request removed from pending list',
+      );
       await tester.tap(find.text('Approved'));
       await _pumpUntil(tester, find.text(_bookTitle));
 
@@ -172,23 +212,47 @@ void main() {
       expect(activeLoan.data()?['status'], 'active');
 
       await _auth.signOut();
-      await _pumpUntil(tester, find.text('Welcome back'));
+      await _waitForLogin(tester, 'after librarian approval');
       await _signIn(tester, _studentEmail, _studentPassword);
-      await _pumpUntil(tester, find.text('Welcome, Amina'));
+      await _waitForDashboard(
+        tester,
+        role: 'student',
+        expectedEmail: _studentEmail,
+        expectedProfileName: 'Amina Lab',
+      );
       await tester.tap(find.byKey(const ValueKey('liquid-tab-my-books')));
-      await _pumpUntil(tester, find.text('Currently borrowed'));
+      await _pumpUntil(
+        tester,
+        find.byKey(const ValueKey('my-books-section-currently-borrowed')),
+        description: 'student active loan section',
+      );
       expect(find.text(_bookTitle), findsOneWidget);
 
       await _auth.signOut();
-      await _pumpUntil(tester, find.text('Welcome back'));
+      await _waitForLogin(tester, 'after student loan visibility');
       await _signIn(tester, _librarianEmail, _librarianPassword);
-      await _pumpUntil(tester, find.text('Good morning, Lab'));
+      await _waitForDashboard(
+        tester,
+        role: 'admin',
+        expectedEmail: _librarianEmail,
+        expectedProfileName: 'Lab Librarian',
+      );
       await tester.tap(find.byKey(const ValueKey('liquid-tab-requests')));
-      await _pumpUntil(tester, find.text('Requests'));
-      await tester.tap(find.text('Loans & returns'));
+      await _pumpUntil(
+        tester,
+        find.byKey(const ValueKey('admin-requests-segment')),
+        description: 'administrator requests tab',
+      );
+      await tester.tap(
+        find.byKey(const ValueKey('admin-loans-returns-segment')),
+      );
       await _pumpUntil(tester, find.text('Confirm return'));
       await tester.tap(find.widgetWithText(TextButton, 'Confirm return'));
-      await _pumpUntil(tester, find.text('Confirm return?'));
+      await _pumpUntil(
+        tester,
+        find.byKey(const ValueKey('admin-confirm-return-dialog-title')),
+        description: 'administrator return confirmation dialog',
+      );
       await tester.tap(find.widgetWithText(FilledButton, 'Confirm return'));
       await _waitForLoanStatus(tester, requestId, 'returned');
 
@@ -199,11 +263,20 @@ void main() {
       expect(returnedLoan.data()?['status'], 'returned');
 
       await _auth.signOut();
-      await _pumpUntil(tester, find.text('Welcome back'));
+      await _waitForLogin(tester, 'after librarian return');
       await _signIn(tester, _studentEmail, _studentPassword);
-      await _pumpUntil(tester, find.text('Welcome, Amina'));
+      await _waitForDashboard(
+        tester,
+        role: 'student',
+        expectedEmail: _studentEmail,
+        expectedProfileName: 'Amina Lab',
+      );
       await tester.tap(find.byKey(const ValueKey('liquid-tab-my-books')));
-      await _pumpUntil(tester, find.text('Returned history'));
+      await _pumpUntil(
+        tester,
+        find.byKey(const ValueKey('my-books-section-returned-history')),
+        description: 'student returned history section',
+      );
       expect(find.text(_bookTitle), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
@@ -217,6 +290,67 @@ Future<void> _signIn(WidgetTester tester, String email, String password) async {
   await tester.enterText(fields.at(1), password);
   await tester.ensureVisible(find.text('Sign in'));
   await tester.tap(find.text('Sign in'));
+  debugPrint('[integration] Submitted email/password sign-in form.');
+}
+
+Future<void> _waitForLogin(WidgetTester tester, String phase) async {
+  debugPrint('[integration] Waiting for login screen: $phase.');
+  await _pumpUntil(
+    tester,
+    find.byKey(const ValueKey('auth-gate-login')),
+    description: 'login screen ($phase)',
+    requireSignedOut: true,
+  );
+}
+
+Future<void> _waitForDashboard(
+  WidgetTester tester, {
+  required String role,
+  required String expectedEmail,
+  required String expectedProfileName,
+}) async {
+  final dashboardKey = ValueKey(
+    role == 'student' ? 'student-dashboard' : 'admin-dashboard',
+  );
+  debugPrint('[integration] Waiting for $role dashboard after sign-in.');
+  await _pumpUntil(
+    tester,
+    find.byKey(dashboardKey),
+    description: '$role dashboard after authentication and profile load',
+    expectedRole: role,
+  );
+
+  final firebaseUser = _auth.currentUser;
+  final profile = _authProvider.profile;
+  expect(firebaseUser, isNotNull, reason: _authDiagnostics(tester));
+  expect(firebaseUser!.email, expectedEmail);
+  expect(_authProvider.authUser, isNotNull, reason: _authDiagnostics(tester));
+  expect(
+    _authProvider.isLoadingProfile,
+    isFalse,
+    reason: _authDiagnostics(tester),
+  );
+  expect(profile, isNotNull, reason: _authDiagnostics(tester));
+  expect(profile!.uid, firebaseUser.uid);
+  expect(profile.role, role);
+  expect(profile.name, expectedProfileName);
+  expect(profile.isActive, isTrue);
+
+  final greetingKey = ValueKey(
+    role == 'student' ? 'student-home-greeting' : 'admin-dashboard-greeting',
+  );
+  final greetingFinder = find.byKey(greetingKey);
+  expect(greetingFinder, findsOneWidget, reason: _authDiagnostics(tester));
+  expect(
+    tester.widget<Text>(greetingFinder).data,
+    role == 'student' ? 'Welcome, Amina' : 'Good morning, Lab',
+    reason: 'The rendered greeting must reflect the loaded $role profile.',
+  );
+  debugPrint(
+    '[integration] Reached $role dashboard: Firebase identity authenticated; '
+    'Firestore profile loaded, active, and matched the fixture; '
+    'keyed greeting rendered.',
+  );
 }
 
 Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
@@ -224,15 +358,72 @@ Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
   await tester.tap(finder);
 }
 
-Future<void> _pumpUntil(WidgetTester tester, Finder finder) async {
-  for (var attempt = 0; attempt < 60; attempt++) {
+Future<void> _pumpUntil(
+  WidgetTester tester,
+  Finder finder, {
+  String description = 'expected UI state',
+  String? expectedRole,
+  bool requireSignedOut = false,
+}) async {
+  for (var attempt = 0; attempt < 120; attempt++) {
     if (finder.evaluate().isNotEmpty) {
+      if (requireSignedOut &&
+          (_auth.currentUser != null || _authProvider.authUser != null)) {
+        await tester.pump(const Duration(milliseconds: 250));
+        continue;
+      }
       await tester.pumpAndSettle();
+      debugPrint(
+        '[integration] Reached $description. ${_authDiagnostics(tester)}',
+      );
       return;
+    }
+    if (attempt % 20 == 0) {
+      debugPrint(
+        '[integration] Waiting for $description '
+        '(attempt ${attempt + 1}/120). ${_authDiagnostics(tester)}',
+      );
+    }
+    if (expectedRole != null &&
+        (_authProvider.errorMessage != null ||
+            _authProvider.profileMissing ||
+            (_authProvider.profile != null &&
+                (_authProvider.profile!.role != expectedRole ||
+                    !_authProvider.profile!.isActive)))) {
+      break;
     }
     await tester.pump(const Duration(milliseconds: 250));
   }
-  expect(finder, findsOneWidget);
+  fail(
+    'Timed out waiting for $description; ${_authDiagnostics(tester)}; '
+    'provider-error-present=${_authProvider.errorMessage != null}.',
+  );
+}
+
+String _authDiagnostics(WidgetTester tester) {
+  final profile = _authProvider.profile;
+  final gate = tester.any(find.byKey(const ValueKey('student-dashboard')))
+      ? 'student-dashboard'
+      : tester.any(find.byKey(const ValueKey('admin-dashboard')))
+      ? 'admin-dashboard'
+      : tester.any(find.byKey(const ValueKey('auth-gate-profile-loading')))
+      ? 'profile-loading'
+      : tester.any(find.byKey(const ValueKey('auth-gate-profile-missing')))
+      ? 'profile-missing'
+      : tester.any(find.byKey(const ValueKey('auth-gate-login')))
+      ? 'login'
+      : 'other';
+  return 'Firebase-user=${_auth.currentUser != null}, '
+      'provider-user=${_authProvider.authUser != null}, '
+      'initializing=${_authProvider.isInitializing}, '
+      'profile-loading=${_authProvider.isLoadingProfile}, '
+      'profile-loaded=${profile != null}, '
+      'profile-role=${profile?.role ?? 'none'}, '
+      'profile-name=${profile?.name ?? 'none'}, '
+      'profile-active=${profile?.isActive}, '
+      'profile-missing=${_authProvider.profileMissing}, '
+      'provider-error-present=${_authProvider.errorMessage != null}, '
+      'gate=$gate.';
 }
 
 Future<void> _waitForLoanStatus(
