@@ -242,21 +242,7 @@ jobs:
           disable-linux-hw-accel: false
           emulator-options: -no-window -no-audio -no-boot-anim -no-metrics -no-snapshot -gpu swiftshader_indirect -accel on
           disable-animations: true
-          script: |
-            set +e
-            mkdir -p artifacts
-            df -h / "$RUNNER_TEMP" > artifacts/disk-space-before-integration.txt 2>&1 || true
-            firebase emulators:exec --only auth,firestore --project demo-smart-library \
-              "node test/integration/seed_emulators.mjs && flutter test integration_test/library_workflow_test.dart -d emulator-5554 --dart-define=FIREBASE_EMULATOR_TEST=true --dart-define=FIREBASE_EMULATOR_PROJECT=demo-smart-library"
-            test_status=$?
-
-            if [ "$test_status" -ne 0 ]; then
-              adb -s emulator-5554 exec-out screencap -p > artifacts/integration-failure.png 2>/dev/null || true
-            fi
-            adb -s emulator-5554 logcat -d -v threadtime -t 3000 > artifacts/android-logcat.txt 2>&1 || true
-            df -h / "$RUNNER_TEMP" > artifacts/disk-space-after-integration.txt 2>&1 || true
-
-            exit "$test_status"
+          script: bash scripts/run_integration_ci.sh
 
       - uses: actions/upload-artifact@v7.0.2
         if: always()
