@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../providers/auth_provider.dart';
+import '../../services/library_report_service.dart';
 import '../../widgets/brand_widgets.dart';
 import '../../widgets/empty_state_widget.dart';
 import '../admin/admin_dashboard_screen.dart';
@@ -11,7 +12,9 @@ import 'registration_screen.dart';
 import 'splash_screen.dart';
 
 class AuthGate extends StatelessWidget {
-  const AuthGate({super.key});
+  const AuthGate({super.key, this.reportRepository});
+
+  final LibraryReportRepository? reportRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +37,12 @@ class AuthGate extends StatelessWidget {
     final profile = auth.profile;
     if (profile == null) return const SplashScreen();
     if (!profile.isActive) return const _DisabledAccountScreen();
-    if (profile.isAdmin) return AdminDashboardScreen(profile: profile);
+    if (profile.isAdmin) {
+      return AdminDashboardScreen(
+        profile: profile,
+        reportRepository: reportRepository,
+      );
+    }
     if (profile.role == 'student') {
       return StudentDashboardScreen(profile: profile);
     }

@@ -7,6 +7,7 @@ import 'providers/auth_provider.dart';
 import 'providers/book_provider.dart';
 import 'providers/borrowing_provider.dart';
 import 'providers/theme_preference_provider.dart';
+import 'services/library_report_service.dart';
 import 'screens/auth/auth_gate.dart';
 import 'utils/app_theme.dart';
 import 'widgets/brand_widgets.dart';
@@ -37,7 +38,9 @@ Future<void> main() async {
 }
 
 class SmartLibraryApp extends StatelessWidget {
-  const SmartLibraryApp({super.key});
+  const SmartLibraryApp({super.key, this.reportRepository});
+
+  final LibraryReportRepository? reportRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +55,7 @@ class SmartLibraryApp extends StatelessWidget {
           ? Duration.zero
           : AppMotion.theme,
       themeAnimationCurve: Curves.easeInOutCubic,
-      home: const AuthGate(),
+      home: AuthGate(reportRepository: reportRepository),
     );
   }
 }
