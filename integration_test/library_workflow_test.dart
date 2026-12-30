@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:provider/provider.dart';
+
+import '../test/support/auth_diagnostics.dart';
+
 import 'package:smart_library/main.dart';
 import 'package:smart_library/providers/auth_provider.dart';
 import 'package:smart_library/providers/book_provider.dart';
@@ -29,7 +32,7 @@ late FirebaseApp _firebaseApp;
 late FirebaseAuth _auth;
 late FirebaseFirestore _firestore;
 late ThemePreferenceController _themePreferences;
-late AuthProvider _authProvider;
+AuthProvider? _authProvider;
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -92,6 +95,7 @@ void main() {
         MultiProvider(
           providers: [
             ChangeNotifierProvider<AuthProvider>(
+              lazy: false,
               create: (_) => _authProvider = AuthProvider(
                 service: AuthService(auth: _auth, firestore: _firestore),
               ),
@@ -117,7 +121,13 @@ void main() {
           ),
         ),
       );
+      addTearDown(() async {
+        await tester.pumpWidget(const SizedBox.shrink());
+        _authProvider = null;
+      });
 
+      // runApp schedules the first frame; mount AuthGate before inspecting it.
+      await tester.pump();
       await _waitForLogin(tester, 'initial signed-out state');
       await _signIn(tester, _studentEmail, _studentPassword);
       await _waitForDashboard(
@@ -285,9 +295,14 @@ void main() {
 }
 
 Future<void> _signIn(WidgetTester tester, String email, String password) async {
-  final fields = find.byType(TextFormField);
-  await tester.enterText(fields.at(0), email);
-  await tester.enterText(fields.at(1), password);
+  await tester.enterText(
+    find.byKey(const ValueKey('login-email-field')),
+    email,
+  );
+  await tester.enterText(
+    find.byKey(const ValueKey('login-password-field')),
+    password,
+  );
   await tester.ensureVisible(find.text('Sign in'));
   await tester.tap(find.text('Sign in'));
   debugPrint('[integration] Submitted email/password sign-in form.');
@@ -321,15 +336,17 @@ Future<void> _waitForDashboard(
   );
 
   final firebaseUser = _auth.currentUser;
-  final profile = _authProvider.profile;
+  final provider = _authProvider;
+  if (provider == null) {
+    fail(
+      'AuthProvider was not initialized before reaching the $role dashboard.',
+    );
+  }
+  final profile = provider.profile;
   expect(firebaseUser, isNotNull, reason: _authDiagnostics(tester));
   expect(firebaseUser!.email, expectedEmail);
-  expect(_authProvider.authUser, isNotNull, reason: _authDiagnostics(tester));
-  expect(
-    _authProvider.isLoadingProfile,
-    isFalse,
-    reason: _authDiagnostics(tester),
-  );
+  expect(provider.authUser, isNotNull, reason: _authDiagnostics(tester));
+  expect(provider.isLoadingProfile, isFalse, reason: _authDiagnostics(tester));
   expect(profile, isNotNull, reason: _authDiagnostics(tester));
   expect(profile!.uid, firebaseUser.uid);
   expect(profile.role, role);
@@ -368,7 +385,7 @@ Future<void> _pumpUntil(
   for (var attempt = 0; attempt < 120; attempt++) {
     if (finder.evaluate().isNotEmpty) {
       if (requireSignedOut &&
-          (_auth.currentUser != null || _authProvider.authUser != null)) {
+          (_auth.currentUser != null || _authProvider?.authUser != null)) {
         await tester.pump(const Duration(milliseconds: 250));
         continue;
       }
@@ -384,46 +401,52 @@ Future<void> _pumpUntil(
         '(attempt ${attempt + 1}/120). ${_authDiagnostics(tester)}',
       );
     }
+    final provider = _authProvider;
     if (expectedRole != null &&
-        (_authProvider.errorMessage != null ||
-            _authProvider.profileMissing ||
-            (_authProvider.profile != null &&
-                (_authProvider.profile!.role != expectedRole ||
-                    !_authProvider.profile!.isActive)))) {
+        provider != null &&
+        (provider.errorMessage != null ||
+            provider.profileMissing ||
+            (provider.profile != null &&
+                (provider.profile!.role != expectedRole ||
+                    !provider.profile!.isActive)))) {
       break;
     }
     await tester.pump(const Duration(milliseconds: 250));
   }
   fail(
     'Timed out waiting for $description; ${_authDiagnostics(tester)}; '
-    'provider-error-present=${_authProvider.errorMessage != null}.',
+    'provider-error-present=${_authProvider?.errorMessage != null}.',
   );
 }
 
 String _authDiagnostics(WidgetTester tester) {
-  final profile = _authProvider.profile;
-  final gate = tester.any(find.byKey(const ValueKey('student-dashboard')))
-      ? 'student-dashboard'
-      : tester.any(find.byKey(const ValueKey('admin-dashboard')))
-      ? 'admin-dashboard'
-      : tester.any(find.byKey(const ValueKey('auth-gate-profile-loading')))
-      ? 'profile-loading'
-      : tester.any(find.byKey(const ValueKey('auth-gate-profile-missing')))
-      ? 'profile-missing'
-      : tester.any(find.byKey(const ValueKey('auth-gate-login')))
-      ? 'login'
-      : 'other';
-  return 'Firebase-user=${_auth.currentUser != null}, '
-      'provider-user=${_authProvider.authUser != null}, '
-      'initializing=${_authProvider.isInitializing}, '
-      'profile-loading=${_authProvider.isLoadingProfile}, '
-      'profile-loaded=${profile != null}, '
-      'profile-role=${profile?.role ?? 'none'}, '
-      'profile-name=${profile?.name ?? 'none'}, '
-      'profile-active=${profile?.isActive}, '
-      'profile-missing=${_authProvider.profileMissing}, '
-      'provider-error-present=${_authProvider.errorMessage != null}, '
-      'gate=$gate.';
+  try {
+    final gate = tester.any(find.byKey(const ValueKey('student-dashboard')))
+        ? 'student-dashboard'
+        : tester.any(find.byKey(const ValueKey('admin-dashboard')))
+        ? 'admin-dashboard'
+        : tester.any(find.byKey(const ValueKey('auth-gate-profile-loading')))
+        ? 'profile-loading'
+        : tester.any(find.byKey(const ValueKey('auth-gate-profile-missing')))
+        ? 'profile-missing'
+        : tester.any(find.byKey(const ValueKey('auth-gate-login')))
+        ? 'login'
+        : 'other';
+    bool firebaseUserPresent;
+    try {
+      firebaseUserPresent = _auth.currentUser != null;
+    } catch (_) {
+      firebaseUserPresent = false;
+    }
+    return formatAuthDiagnostics(
+      firebaseUserPresent: firebaseUserPresent,
+      gate: gate,
+      provider: _authProvider,
+    );
+  } catch (_) {
+    // Diagnostics must never replace the assertion or timeout that triggered them.
+    return 'auth diagnostics unavailable';
+  }
 }
 
 Future<void> _waitForLoanStatus(

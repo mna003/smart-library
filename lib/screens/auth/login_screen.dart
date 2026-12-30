@@ -65,6 +65,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ],
             CustomTextField(
               label: 'Email address',
+              fieldKey: const ValueKey('login-email-field'),
               controller: _emailController,
               prefixIcon: Icons.mail_outline_rounded,
               keyboardType: TextInputType.emailAddress,
@@ -74,6 +75,7 @@ class _LoginScreenState extends State<LoginScreen> {
             const SizedBox(height: 16),
             CustomTextField(
               label: 'Password',
+              fieldKey: const ValueKey('login-password-field'),
               controller: _passwordController,
               prefixIcon: Icons.lock_outline_rounded,
               obscureText: true,

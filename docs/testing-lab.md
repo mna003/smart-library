@@ -107,9 +107,9 @@ The integration test is run on the emulator rather than installed over a physica
 
 ## CI
 
-`.github/workflows/ci.yml` is named **Smart Library CI**. Pushes to `development` and `main`, pull requests targeting either branch, and manual dispatch run the checks. The checks job installs locked Flutter/Node dependencies, analyzes Dart, runs Flutter tests including goldens, runs Python and Node catalog tests, and runs the Firestore rules suite. Separate jobs build and upload the debug APK (14-day retention) and run Flutter integration tests against demo emulators. Jobs reclaim unrelated runner image payloads while retaining Android platform/build tools, Java, Flutter, Gradle, and NDK; they log available disk at major stages. The integration job enables and checks KVM, uses a headless API 35 `aosp_atd` x86_64 image with a 900-second boot limit, and captures failure screenshots plus Android logcat before the emulator runner stops the device. Jobs have read-only repository permissions and no release signing secrets. The integration job writes a temporary demo-only Android Google Services file into its ephemeral checkout.
+`.github/workflows/ci.yml` is named **Smart Library CI**. Pushes to `development` and `main`, and pull requests targeting either branch, run one Flutter CI job. It checks out the repository, sets up Flutter `3.47.5`, runs `flutter pub get`, `flutter analyze`, and `flutter test`. The CI workflow does not run the Android emulator integration test or build an APK; the integration test remains available through the separate local emulator commands above.
 
-To inspect the workflow in GitHub, open **Actions → Smart Library CI → a run**. Open each job to review command output and use **Artifacts** to download `smart-library-debug-apk`. The Android integration job uploads `smart-library-integration-diagnostics` on completion; if the integration job fails, it attempts to include an emulator screen capture. A CI artifact or screenshot is evidence of that runner's state, not a physical-device performance measurement.
+To inspect the workflow in GitHub, open **Actions → Smart Library CI → a run** and review the Flutter setup, dependency, analysis, and test step output. This basic workflow does not upload APKs or emulator diagnostics.
 
 ## DevTools Inspector, Performance, and Memory screenshots
 
@@ -127,11 +127,11 @@ In DevTools, open **Inspector**, select the production screen/widget tree, and c
 Observed locally on 2026-12-29:
 
 - `flutter analyze`: passed, no issues.
-- `flutter test`: passed, 118 tests, including the checked-in golden comparisons.
+- `flutter test`: passed, 119 tests, including the checked-in golden comparisons and the diagnostics-before-initialization regression test.
 - Python catalog tests: passed, 34 tests.
 - Node catalog test files: all three passed; importer reported 10 passing cases and cover updater reported 4 passing cases.
 - Firestore emulator rules tests: passed, all 25 groups against the `demo-smart-library` emulator project.
 - Integration fixture seeder: passed against local Auth and Firestore emulators; created the deterministic accounts and documents in `demo-smart-library`.
 - `flutter build apk --debug`: passed. Output: `build/app/outputs/flutter-apk/app-debug.apk` (198 MB / 207,413,492 bytes).
-- Android integration test: not run locally. The available AVD launch did not register as an ADB device; only the attached physical phone appeared, and it was left untouched. The Android emulator CI job has not run yet.
+- Android integration test: not run locally. The available API 37 AVD reported boot complete but remained offline to ADB, so the real integration test could not be installed or run; no physical device was used.
 - GitHub Actions run: not yet observed.

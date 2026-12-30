@@ -4,6 +4,7 @@ class CustomTextField extends StatefulWidget {
   const CustomTextField({
     super.key,
     required this.label,
+    this.fieldKey,
     this.controller,
     this.hintText,
     this.validator,
@@ -17,6 +18,7 @@ class CustomTextField extends StatefulWidget {
   });
 
   final String label;
+  final Key? fieldKey;
   final TextEditingController? controller;
   final String? hintText;
   final String? Function(String?)? validator;
@@ -52,6 +54,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      key: widget.fieldKey,
       controller: widget.controller,
       validator: widget.validator,
       keyboardType: widget.keyboardType,
