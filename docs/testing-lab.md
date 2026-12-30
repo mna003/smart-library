@@ -107,9 +107,9 @@ The integration test is run on the emulator rather than installed over a physica
 
 ## CI
 
-`.github/workflows/ci.yml` is named **Smart Library CI**. Pushes to `development` and `main`, and pull requests targeting either branch, run one Flutter CI job. It checks out the repository, sets up Flutter `3.47.5`, runs `flutter pub get`, `flutter analyze`, and `flutter test`. The CI workflow does not run the Android emulator integration test or build an APK; the integration test remains available through the separate local emulator commands above.
+`.github/workflows/ci.yml` is named **Smart Library CI**. Pushes to `development` and `main`, and pull requests targeting either branch, run four jobs: **Static Analysis** runs `flutter analyze`; **Unit Testing** covers models, providers, services, utilities, and the pre-initialization diagnostics regression; **Widget Testing** covers screens, widgets, the root widget test, and checked-in goldens; **Catalog Testing** runs the existing Node and Python catalog tests. The workflow uses Flutter `3.47.5`, Node `24.24.0`, and Python `3.14.11`. It does not run the Android emulator integration test or build an APK; the integration test remains available through the separate local emulator commands above.
 
-To inspect the workflow in GitHub, open **Actions → Smart Library CI → a run** and review the Flutter setup, dependency, analysis, and test step output. This basic workflow does not upload APKs or emulator diagnostics.
+To inspect the workflow in GitHub, open **Actions → Smart Library CI → a run** and review the four job summaries and their test output. This workflow does not upload APKs or emulator diagnostics.
 
 ## DevTools Inspector, Performance, and Memory screenshots
 

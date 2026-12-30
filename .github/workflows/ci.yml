@@ -10,7 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  flutter-ci:
+  static-analysis:
+    name: Static Analysis
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -23,4 +24,59 @@ jobs:
 
       - run: flutter pub get
       - run: flutter analyze
-      - run: flutter test
+
+  unit-testing:
+    name: Unit Testing
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: subosito/flutter-action@v2.24.0
+        with:
+          flutter-version: '3.47.5'
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+      - name: Run unit, provider, service, and utility tests
+        run: flutter test test/models test/providers test/services test/utils test/integration_auth_diagnostics_test.dart
+
+  widget-testing:
+    name: Widget Testing
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: subosito/flutter-action@v2.24.0
+        with:
+          flutter-version: '3.47.5'
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+      - name: Run screen, widget, and golden tests
+        run: flutter test test/screens test/widgets test/widget_test.dart
+
+  catalog-testing:
+    name: Catalog Testing
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.24.0'
+          cache: npm
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.14.11'
+
+      - run: npm ci
+      - name: Node catalog tests
+        run: |
+          node scripts/catalog_import.test.mjs
+          node scripts/catalog_description_update.test.mjs
+          node scripts/catalog_cover_update.test.mjs
+      - name: Python catalog tests
+        run: PYTHONPATH=scripts python3 -m unittest test_catalog_enrich test_catalog_cover_tools
